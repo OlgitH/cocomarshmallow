@@ -46,6 +46,7 @@
                 ]);
                 ?>
             </nav>
+            <a class="site-credit" href="https://greencrown.studio" rel="noopener"><?php esc_html_e('Website by Greencrown Studio', 'cocomarshmallow'); ?></a>
         </div>
     </div>
 </footer>

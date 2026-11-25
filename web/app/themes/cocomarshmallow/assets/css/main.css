@@ -319,8 +319,10 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px
 .site-footer__legal { background: var(--ink); color: var(--white); padding-block: 1.5rem; font-size: 0.95rem; }
 .site-footer__legal a { color: var(--white); }
 .site-footer__legal a:hover { color: var(--green); }
-.site-footer__legal-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; }
+.site-footer__legal-inner { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0.5rem 2rem; }
 .site-footer__legal p { margin: 0; }
+.site-footer__legal .site-credit { margin-left: auto; align-self: center; font-size: 0.8rem; opacity: 0.55; text-decoration: none; transition: opacity 0.2s; }
+.site-footer__legal .site-credit:hover, .site-footer__legal .site-credit:focus-visible { opacity: 1; }
 .legal-menu { display: flex; flex-wrap: wrap; gap: 1.25rem; }
 
 /* ---- WooCommerce --------------------------------------------------------- */
