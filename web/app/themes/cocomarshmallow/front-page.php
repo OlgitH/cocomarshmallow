@@ -104,7 +104,7 @@ $t = static fn (string $key, string $default) => trim((string) cm_field($key)) !
     <section class="section section--white" aria-labelledby="featured-heading">
         <div class="container container--wide">
             <header class="section__header">
-                <h2 id="featured-heading" class="section__title"><?php echo esc_html($t('home_featured_heading', 'Featured books')); ?></h2>
+                <h2 id="featured-heading" class="section__title"><?php echo esc_html($t('home_featured_heading', 'Shop for books')); ?></h2>
                 <a class="text-link" href="<?php echo esc_url(function_exists('wc_get_page_permalink') ? wc_get_page_permalink('shop') : home_url('/shop/')); ?>"><?php echo esc_html($t('home_featured_link', 'See all books')); ?><span aria-hidden="true"> →</span></a>
             </header>
             <?php

@@ -78,7 +78,7 @@ add_action('acf/init', static function () {
             ['key' => 'field_cm_home_kicker', 'label' => 'Intro heading (under the book slider)', 'name' => 'home_kicker', 'type' => 'text', 'default_value' => 'Our books are written and illustrated by a Bath-based writer and illustrator'],
             ['key' => 'field_cm_home_intro', 'label' => 'Intro text (what else is on offer)', 'name' => 'home_intro', 'type' => 'textarea', 'rows' => 4, 'new_lines' => '', 'instructions' => 'Shown under the intro heading, with links to activities, the art gallery and nursery resources.'],
             ['key' => 'field_cm_home_latest', 'label' => 'Hero label above the book title', 'name' => 'home_latest_label', 'type' => 'text', 'default_value' => 'Latest book'],
-            ['key' => 'field_cm_home_feat_h', 'label' => 'Featured books heading', 'name' => 'home_featured_heading', 'type' => 'text', 'default_value' => 'Featured books'],
+            ['key' => 'field_cm_home_feat_h', 'label' => 'Featured books heading', 'name' => 'home_featured_heading', 'type' => 'text', 'default_value' => 'Shop for books'],
             ['key' => 'field_cm_home_feat_l', 'label' => 'Featured books link text', 'name' => 'home_featured_link', 'type' => 'text', 'default_value' => 'See all books'],
             ['key' => 'field_cm_home_rev_h', 'label' => 'Reviews heading', 'name' => 'home_reviews_heading', 'type' => 'text', 'default_value' => 'What our readers say'],
         ],
