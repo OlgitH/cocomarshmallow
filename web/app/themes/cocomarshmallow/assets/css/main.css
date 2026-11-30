@@ -812,3 +812,11 @@ main:has(> :is(.section--reviews, .cta-band):last-child) + .site-footer { margin
 .hero__tagline-shape { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .hero__tagline-shape path { fill: var(--white); stroke: none; }
 @media (max-width: 55.99em) { .hero--carousel .hero__tagline { padding: 0.9rem 1.5rem; } }
+/* Tag line: normal case, about 8-10 words a line, on the right (lined up with the slide content's right edge) */
+.hero--carousel .hero__tagline {
+  left: auto; transform: none; right: calc((100% - min(100% - 2 * (var(--gutter) + clamp(2.5rem, 4vw, 4rem)), 74rem)) / 2);
+  width: auto; max-width: min(46ch, 100% - 2 * var(--gutter)); text-align: left;
+  text-transform: none; letter-spacing: 0; font-size: 1.1rem; line-height: 1.35;
+}
+@media (max-width: 55.99em) { .hero--carousel .hero__tagline { right: var(--gutter); font-size: 0.95rem; } }
+@media (min-width: 56em) { .hero--carousel .carousel__slide { padding-bottom: calc(8rem + var(--hero-curve)); } } /* room for the tag line under the cover */
