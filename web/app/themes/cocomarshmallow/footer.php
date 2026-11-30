@@ -7,8 +7,7 @@
             <?php echo cm_follow_us('follow-block--footer'); ?>
         </section>
 
-        <nav class="footer-col" aria-labelledby="footer-explore">
-            <h2 id="footer-explore" class="footer-title"><?php esc_html_e('Explore', 'cocomarshmallow'); ?></h2>
+        <nav class="footer-col" aria-label="<?php esc_attr_e('Footer', 'cocomarshmallow'); ?>">
             <?php wp_nav_menu(['theme_location' => 'footer', 'container' => false, 'menu_class' => 'footer-menu', 'fallback_cb' => 'cm_default_menu', 'depth' => 1]); ?>
             <?php if ($postage = cm_postage_url()) : ?><ul class="footer-menu"><li class="menu-item"><a href="<?php echo esc_url($postage); ?>"><?php esc_html_e('Postage and delivery', 'cocomarshmallow'); ?></a></li></ul><?php endif; ?>
         </nav>

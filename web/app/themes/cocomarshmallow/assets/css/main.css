@@ -796,15 +796,17 @@ main:has(> :is(.section--reviews, .cta-band):last-child) + .site-footer { margin
   width: 3rem; height: 4rem; display: grid; place-items: center; padding: 0;
   border: 0; border-radius: 0.75rem; background: transparent; color: var(--sw-fg, var(--white)); cursor: pointer;
 }
-.hero--carousel .carousel__btn--prev { left: clamp(0.25rem, 2vw, 2rem); }
-.hero--carousel .carousel__btn--next { right: clamp(0.25rem, 2vw, 2rem); }
+.hero--carousel .carousel__btn--prev { left: clamp(0.25rem, 0.75vw, 0.75rem); }
+.hero--carousel .carousel__btn--next { right: clamp(0.25rem, 0.75vw, 0.75rem); }
 .hero--carousel .carousel__btn:hover { background: transparent; color: var(--sw-fg, var(--white)); } /* no background on hover */
 .hero--carousel .carousel__btn:hover .hand-arrow { transform: scale(1.12); }
 .hand-arrow { display: block; width: 1.75rem; height: auto; transition: transform 0.15s; }
 @media (max-width: 55.99em) {
-  /* phones: only the next arrow, just below the cover and flush with its right edge (cover is square, as wide as the container) */
+  /* phones: only the next arrow, on the right, vertically centred on the text and links under the cover.
+     The button spans that band (top = header space + square cover + gap; bottom = the slide's bottom padding) and centres its arrow. */
   .hero--carousel .carousel__btn--prev { display: none; }
-  .hero--carousel .carousel__btn--next { top: calc(5rem + 100vw - 2 * var(--gutter) + 0.5rem); right: var(--gutter); transform: none; height: 2.5rem; place-items: center end; }
+  .hero--carousel .carousel__btn--next { top: calc(5rem + 100vw - 2 * var(--gutter) + 1.25rem); bottom: calc(2rem + var(--hero-curve)); right: var(--gutter); height: auto; transform: none; place-items: center end; }
+  .hero--carousel .hero__text { padding-right: 3.5rem; } /* keep the text and links clear of the arrow */
   .hero--carousel .carousel__slide { padding-bottom: calc(2rem + var(--hero-curve)); }
 }
 @media (min-width: 56em) { .hero--carousel .carousel__slide > .container { width: min(100% - 2 * (var(--gutter) + clamp(2.5rem, 4vw, 4rem)), 74rem); } } /* room for the side arrows */
