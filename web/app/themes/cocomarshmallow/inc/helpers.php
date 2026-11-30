@@ -159,3 +159,12 @@ function cm_art_gallery_url(): string
     $pages = get_posts(['post_type' => 'page', 'meta_key' => '_wp_page_template', 'meta_value' => 'page-art-gallery.php', 'posts_per_page' => 1, 'fields' => 'ids']);
     return $pages ? get_permalink($pages[0]) : home_url('/art-gallery/');
 }
+
+/** A hand-drawn arrow head (no shaft, no circle) for the homepage slider. */
+function cm_hand_arrow(string $dir = 'right'): string
+{
+    $d = $dir === 'left'
+        ? 'M20.5 4.5C17.8 9.2 13.4 14.6 7.2 20.4C12.9 25.1 17.1 30.3 20.9 35.6'
+        : 'M7.5 4.5C10.2 9.2 14.6 14.6 20.8 20.4C15.1 25.1 10.9 30.3 7.1 35.6';
+    return '<svg class="hand-arrow" viewBox="0 0 28 40" width="28" height="40" aria-hidden="true" focusable="false"><path d="' . $d . '" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}

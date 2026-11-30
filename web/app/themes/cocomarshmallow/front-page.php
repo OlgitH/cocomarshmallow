@@ -32,7 +32,6 @@ $t = static fn (string $key, string $default) => trim((string) cm_field($key)) !
                 <li class="carousel__slide<?php echo esc_attr($slide_sw($book)); ?>" data-swatch="<?php echo esc_attr(trim($slide_sw($book))); ?>" role="group" aria-roledescription="slide" aria-label="<?php echo esc_attr(sprintf(__('%1$d of %2$d', 'cocomarshmallow'), $i + 1, $count)); ?>">
                     <div class="container container--wide hero__inner">
                         <div class="hero__text">
-                            <<?php echo $i === 0 ? 'h1 id="hero-heading"' : 'p'; ?> class="hero__kicker"><?php echo esc_html($t('home_kicker', 'Our books are written and illustrated by Bath based writer and illustrator')); ?></<?php echo $i === 0 ? 'h1' : 'p'; ?>>
                             <p class="hero__label"><?php echo esc_html($soon ? __('Coming soon', 'cocomarshmallow') : ($is_latest ? $t('home_latest_label', 'Latest book') : __('Book', 'cocomarshmallow'))); ?></p>
                             <h2 class="hero__title"><?php echo esc_html($book->get_name()); ?></h2>
                             <?php if ($blurb) : ?><p class="hero__blurb"><?php echo wp_kses_post(nl2br(esc_html($blurb))); ?></p><?php endif; ?>
@@ -62,7 +61,6 @@ $t = static fn (string $key, string $default) => trim((string) cm_field($key)) !
                 <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 1">
                     <div class="container container--wide hero__inner">
                         <div class="hero__text">
-                            <h1 id="hero-heading" class="hero__kicker"><?php echo esc_html($t('home_kicker', 'Our books are written and illustrated by Bath based writer and illustrator')); ?></h1>
                             <p class="hero__label"><?php echo esc_html($t('home_latest_label', 'Latest book')); ?></p>
                             <h2 class="hero__title">Happiness</h2>
                             <p class="hero__blurb"><?php esc_html_e('Join Coco Marshmallow on a gentle adventure to discover what happiness feels like, with a fun mindfulness activity inside and free colouring sheets.', 'cocomarshmallow'); ?></p>
@@ -77,17 +75,11 @@ $t = static fn (string $key, string $default) => trim((string) cm_field($key)) !
             <?php endif; ?>
             </ul>
             <?php if (count($books) > 1) : ?>
-            <div class="carousel__controls">
-                <button type="button" class="carousel__btn" data-carousel-prev aria-label="<?php esc_attr_e('Previous book', 'cocomarshmallow'); ?>"><span aria-hidden="true">←</span></button>
-                <ul class="carousel__dots" role="list">
-                    <?php foreach ($books as $i => $book) : ?>
-                        <li><button type="button" class="carousel__dot" data-carousel-dot="<?php echo (int) $i; ?>" aria-label="<?php echo esc_attr(sprintf(__('Show %s', 'cocomarshmallow'), $book->get_name())); ?>"<?php echo $i === 0 ? ' aria-current="true"' : ''; ?>></button></li>
-                    <?php endforeach; ?>
-                </ul>
-                <button type="button" class="carousel__btn" data-carousel-next aria-label="<?php esc_attr_e('Next book', 'cocomarshmallow'); ?>"><span aria-hidden="true">→</span></button>
-            </div>
+            <button type="button" class="carousel__btn carousel__btn--prev" data-carousel-prev aria-label="<?php esc_attr_e('Previous book', 'cocomarshmallow'); ?>"><?php echo cm_hand_arrow('left'); ?></button>
+            <button type="button" class="carousel__btn carousel__btn--next" data-carousel-next aria-label="<?php esc_attr_e('Next book', 'cocomarshmallow'); ?>"><?php echo cm_hand_arrow('right'); ?></button>
             <?php endif; ?>
         </div>
+        <h1 id="hero-heading" class="hero__kicker hero__tagline"><?php echo esc_html($t('home_kicker', 'Our books are written and illustrated by Bath based writer and illustrator')); ?></h1>
     </section>
 
     <section class="section section--white" aria-labelledby="featured-heading">
