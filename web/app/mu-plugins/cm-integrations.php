@@ -38,7 +38,8 @@ add_action('phpmailer_init', static function ($mailer) {
     }
     $mailer->isSMTP();
     $mailer->Host       = SMTP_HOST;
-    $mailer->Port       = defined('SMTP_PORT') ? (int) SMTP_PORT : 587;
+    // DigitalOcean blocks outbound 25/465/587, so default to 2525 (supported by Brevo, Postmark, etc.).
+    $mailer->Port       = defined('SMTP_PORT') ? (int) SMTP_PORT : 2525;
     $mailer->SMTPSecure = defined('SMTP_SECURE') ? SMTP_SECURE : 'tls';
     if (defined('SMTP_USER')) {
         $mailer->SMTPAuth = true;
@@ -47,5 +48,12 @@ add_action('phpmailer_init', static function ($mailer) {
     }
 });
 
-add_filter('wp_mail_from', static fn ($from) => defined('MAIL_FROM_ADDRESS') ? MAIL_FROM_ADDRESS : $from);
+/** Surface send failures in the PHP error log (docker compose logs wordpress). */
+add_action('wp_mail_failed', static function ($error) {
+    $data = $error->get_error_data();
+    $to   = is_array($data) && isset($data['to']) ? implode(', ', (array) $data['to']) : '?';
+    error_log(sprintf('[cm-mail] wp_mail to %s failed: %s', $to, $error->get_error_message()));
+});
+
+add_filter('wp_mail_from',static fn ($from) => defined('MAIL_FROM_ADDRESS') ? MAIL_FROM_ADDRESS : $from);
 add_filter('wp_mail_from_name', static fn ($name) => defined('MAIL_FROM_NAME') ? MAIL_FROM_NAME : $name);
