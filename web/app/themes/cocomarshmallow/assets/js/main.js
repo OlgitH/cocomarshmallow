@@ -147,6 +147,12 @@
       if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(current + (dx < 0 ? 1 : -1));
     }, { passive: true });
     window.addEventListener('resize', function () { track.scrollTo({ left: current * track.clientWidth, behavior: 'instant' }); });
+    // S-curve between slides: --wave is 0 when a slide is at rest and rises to 1 halfway through a change,
+    // so the edge is only curved while moving and each slide is full-bleed colour at rest.
+    track.addEventListener('scroll', function () {
+      var f = track.scrollLeft / track.clientWidth, p = f - Math.floor(f);
+      track.style.setProperty('--wave', p < 0.002 || p > 0.998 ? '0' : Math.sin(p * Math.PI).toFixed(3));
+    }, { passive: true });
     show(0);
   });
 })();
