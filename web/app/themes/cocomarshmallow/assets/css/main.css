@@ -812,5 +812,5 @@ main:has(> :is(.section--reviews, .cta-band):last-child) + .site-footer { margin
 .home-intro__bubble path { fill: var(--blue-soft); }
 .home-intro__body .prose { font-size: 1.15rem; max-width: 38rem; }
 .home-intro__links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
-@media (min-width: 56em) { .home-intro__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 2.5rem; } .home-intro__title { justify-self: end; } } /* bubble sits up against the blurb */
+@media (min-width: 56em) { .home-intro__inner { grid-template-columns: auto minmax(0, 36rem); justify-content: center; align-items: center; column-gap: 2.5rem; } } /* bubble and blurb side by side, centred as a pair */
 .home-intro + .section { padding-top: 0; } /* two white sections in a row: no double gap */
