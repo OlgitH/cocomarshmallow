@@ -762,11 +762,13 @@ main:has(> :is(.section--reviews, .cta-band):last-child) + .site-footer { margin
   .hero--carousel .hero__actions { margin-top: 1rem; }
 }
 
-/* Carousel: one gentle S-curve between slides instead of a straight edge, in each slide's own colour */
+/* Carousel: one gentle S-curve between slides, top to bottom. It sits wholly beyond the slide's edge (in the slide's own
+   colour) so both halves of the S show while sliding; at rest it is off-screen. */
 .carousel__slide { position: relative; }
 .carousel__slide::after {
-  content: ""; position: absolute; top: 0; bottom: 0; left: calc(100% - 3rem); width: 6rem; z-index: 1; pointer-events: none;
+  content: ""; position: absolute; top: 0; bottom: 0; left: 100%; width: 6rem; margin-left: -1px; z-index: 1; pointer-events: none;
   background: var(--sw-bg, var(--pink));
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H50C110 30 -10 70 50 100H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H50C110 30 -10 70 50 100H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H50C100 33 0 67 50 100H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H50C100 33 0 67 50 100H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
 }
+.carousel__controls { z-index: 2; } /* stay above the S-curve while sliding */
