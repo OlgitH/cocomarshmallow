@@ -39,7 +39,12 @@ get_header();
                     ?>
                     <li class="art-card">
                         <a class="art-card__link" href="<?php echo esc_url(wp_get_attachment_image_url($tid, 'full')); ?>" data-art-full="<?php echo esc_url(wp_get_attachment_image_url($tid, 'large')); ?>" data-art-alt="<?php echo esc_attr($alt); ?>">
-                            <?php echo wp_get_attachment_image($tid, 'large', false, ['alt' => $alt, 'loading' => 'lazy']); ?>
+                            <?php
+                            // Explicit ratio from the file so Safari sizes the grid row from the scaled image, not its natural height
+                            $src   = wp_get_attachment_image_src($tid, 'large');
+                            $ratio = ($src && $src[1] && $src[2]) ? sprintf('aspect-ratio: %d / %d', $src[1], $src[2]) : '';
+                            echo wp_get_attachment_image($tid, 'large', false, array_filter(['alt' => $alt, 'loading' => 'lazy', 'style' => $ratio]));
+                            ?>
                             <span class="screen-reader-text"><?php esc_html_e('View larger', 'cocomarshmallow'); ?></span>
                         </a>
                         <div class="art-card__body">
