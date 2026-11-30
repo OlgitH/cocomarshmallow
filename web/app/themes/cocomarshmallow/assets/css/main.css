@@ -761,7 +761,7 @@ main:has(> :is(.section--reviews, .cta-band):last-child) + .site-footer { margin
   .hero--carousel .carousel__slide { align-items: flex-start; }
   .hero--carousel .hero__inner { gap: 1.25rem; }
   .hero--carousel .hero__media { order: -1; }
-  .hero--carousel .hero__cover { width: min(100%, 17rem); }
+  .hero--carousel .hero__cover { width: 100%; } /* full width of the text column, edges line up with the text below */
   .hero--carousel .hero__kicker { font-size: 0.78rem; margin-bottom: 0.6rem; }
   .hero--carousel .hero__title { font-size: 2.4rem; margin-bottom: 0; }
   .hero--carousel .hero__actions { margin-top: 1rem; }
@@ -798,11 +798,13 @@ main:has(> :is(.section--reviews, .cta-band):last-child) + .site-footer { margin
 }
 .hero--carousel .carousel__btn--prev { left: clamp(0.25rem, 2vw, 2rem); }
 .hero--carousel .carousel__btn--next { right: clamp(0.25rem, 2vw, 2rem); }
-.hero--carousel .carousel__btn:hover { background: rgb(255 255 255 / 0.15); color: var(--sw-fg, var(--white)); }
+.hero--carousel .carousel__btn:hover { background: transparent; color: var(--sw-fg, var(--white)); } /* no background on hover */
 .hero--carousel .carousel__btn:hover .hand-arrow { transform: scale(1.12); }
 .hand-arrow { display: block; width: 1.75rem; height: auto; transition: transform 0.15s; }
 @media (max-width: 55.99em) {
-  .hero--carousel .carousel__btn { top: calc(5rem + 8.5rem); } /* level with the middle of the cover */
+  /* phones: only the next arrow, just below the cover and flush with its right edge (cover is square, as wide as the container) */
+  .hero--carousel .carousel__btn--prev { display: none; }
+  .hero--carousel .carousel__btn--next { top: calc(5rem + 100vw - 2 * var(--gutter) + 0.5rem); right: var(--gutter); transform: none; height: 2.5rem; place-items: center end; }
   .hero--carousel .carousel__slide { padding-bottom: calc(2rem + var(--hero-curve)); }
 }
 @media (min-width: 56em) { .hero--carousel .carousel__slide > .container { width: min(100% - 2 * (var(--gutter) + clamp(2.5rem, 4vw, 4rem)), 74rem); } } /* room for the side arrows */

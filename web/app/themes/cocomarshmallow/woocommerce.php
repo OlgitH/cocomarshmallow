@@ -6,12 +6,12 @@ get_header();
 <main id="main" tabindex="-1">
     <?php
     $banner_page = is_shop() ? wc_get_page_id('shop') : (is_page() ? get_the_ID() : 0);
-    $pink_hero   = is_product() || ($banner_page > 0 && !cm_show_banner($banner_page));
+    $pink_hero   = ($banner_page > 0 && !cm_show_banner($banner_page));
     ?>
+    <?php if (!is_product()) : // book pages: no banner, the cover and title lead the page ?>
     <header class="page-hero<?php echo $pink_hero ? ' page-hero--pink' . cm_hero_swatch($banner_page > 0 ? $banner_page : (int) wc_get_page_id('shop')) : ''; ?>">
         <div class="container container--wide">
             <?php cm_breadcrumbs(); ?>
-            <?php if (!is_product()) : // the product template supplies its own H1 (the book's name) ?>
             <h1 class="page-hero__title">
                 <?php
                 if (is_shop()) {
@@ -23,9 +23,9 @@ get_header();
                 }
                 ?>
             </h1>
-            <?php endif; ?>
         </div>
     </header>
+    <?php endif; ?>
     <div class="section">
         <div class="container container--wide shop-wrap">
             <?php if (cm_is_review_page()) : ?>
