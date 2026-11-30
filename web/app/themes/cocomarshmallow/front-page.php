@@ -91,7 +91,7 @@ $t = static fn (string $key, string $default) => trim((string) cm_field($key)) !
     ?>
     <section class="section section--white home-intro" aria-labelledby="hero-heading">
         <div class="container container--wide home-intro__inner">
-            <h1 id="hero-heading" class="home-intro__title"><svg class="home-intro__bubble" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M30 12C120 3 280 6 368 14C391 17 397 40 396 92C395 150 392 186 362 189C262 197 132 196 36 188C12 186 4 160 4 100C4 44 8 16 30 12Z"/></svg><span><?php echo esc_html($t('home_kicker', 'Our books are written and illustrated by Bath based writer and illustrator')); ?></span></h1>
+            <h1 id="hero-heading" class="home-intro__title"><svg class="home-intro__bubble" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M30 12C120 3 280 6 368 14C391 17 397 40 396 92C395 150 392 186 362 189C262 197 132 196 36 188C12 186 4 160 4 100C4 44 8 16 30 12Z"/></svg><span><?php echo esc_html($t('home_kicker', 'Our books are written and illustrated by a Bath-based writer and illustrator')); ?></span></h1>
             <div class="home-intro__body">
                 <div class="prose"><?php echo wp_kses_post(wpautop($t('home_intro', $intro_default))); ?></div>
                 <ul class="home-intro__links" role="list">
