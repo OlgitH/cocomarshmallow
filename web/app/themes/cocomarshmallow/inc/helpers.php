@@ -168,3 +168,9 @@ function cm_hand_arrow(string $dir = 'right'): string
         : 'M7.5 4.5C10.2 9.2 14.6 14.6 20.8 20.4C15.1 25.1 10.9 30.3 7.1 35.6';
     return '<svg class="hand-arrow" viewBox="0 0 28 40" width="28" height="40" aria-hidden="true" focusable="false"><path d="' . $d . '" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 }
+
+/** A hand-drawn, uneven bubble shape (white, no outline) to sit behind a short label. */
+function cm_hand_bubble(): string
+{
+    return '<svg class="hand-bubble" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M24 5.5C118 2.2 276 3.6 377 7.2C394.5 8.6 398.2 24.5 396.4 35.8C394.6 49.6 386.2 55.4 371 55.1C268 58.4 131 57.2 27.5 54.1C10.8 53.2 3.2 44.6 4.1 30.2C4.9 15.4 9.6 6.8 24 5.5Z"/></svg>';
+}

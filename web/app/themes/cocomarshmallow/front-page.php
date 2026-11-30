@@ -32,7 +32,7 @@ $t = static fn (string $key, string $default) => trim((string) cm_field($key)) !
                 <li class="carousel__slide<?php echo esc_attr($slide_sw($book)); ?>" data-swatch="<?php echo esc_attr(trim($slide_sw($book))); ?>" role="group" aria-roledescription="slide" aria-label="<?php echo esc_attr(sprintf(__('%1$d of %2$d', 'cocomarshmallow'), $i + 1, $count)); ?>">
                     <div class="container container--wide hero__inner">
                         <div class="hero__text">
-                            <p class="hero__label"><?php echo esc_html($soon ? __('Coming soon', 'cocomarshmallow') : ($is_latest ? $t('home_latest_label', 'Latest book') : __('Book', 'cocomarshmallow'))); ?></p>
+                            <p class="hero__label"><?php echo cm_hand_bubble(); ?><span><?php echo esc_html($soon ? __('Coming soon', 'cocomarshmallow') : ($is_latest ? $t('home_latest_label', 'Latest book') : __('Book', 'cocomarshmallow'))); ?></span></p>
                             <h2 class="hero__title"><?php echo esc_html($book->get_name()); ?></h2>
                             <?php if ($blurb) : ?><p class="hero__blurb"><?php echo wp_kses_post(nl2br(esc_html($blurb))); ?></p><?php endif; ?>
                             <p class="hero__actions">
@@ -61,7 +61,7 @@ $t = static fn (string $key, string $default) => trim((string) cm_field($key)) !
                 <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 1">
                     <div class="container container--wide hero__inner">
                         <div class="hero__text">
-                            <p class="hero__label"><?php echo esc_html($t('home_latest_label', 'Latest book')); ?></p>
+                            <p class="hero__label"><?php echo cm_hand_bubble(); ?><span><?php echo esc_html($t('home_latest_label', 'Latest book')); ?></span></p>
                             <h2 class="hero__title">Happiness</h2>
                             <p class="hero__blurb"><?php esc_html_e('Join Coco Marshmallow on a gentle adventure to discover what happiness feels like, with a fun mindfulness activity inside and free colouring sheets.', 'cocomarshmallow'); ?></p>
                             <p class="hero__actions"><a class="button button--light" href="<?php echo esc_url($shop_url); ?>"><?php esc_html_e('Buy now', 'cocomarshmallow'); ?></a></p>
