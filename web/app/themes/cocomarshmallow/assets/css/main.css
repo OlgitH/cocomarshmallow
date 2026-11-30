@@ -783,6 +783,11 @@ main:has(> :is(.section--reviews, .cta-band):last-child) + .site-footer { margin
    so each slide's own colour runs right through it while sliding: no band across the bottom. */
 .hero.hero--carousel { margin-bottom: 0; background: transparent; }
 .hero.hero--carousel::after { display: none; }
+/* iOS Safari: the slider's mask and scrolling make it a separate layer that Safari sometimes paints over the header's
+   wobbly white edge, leaving a step next to the logo. Keep the slider in its own stacking context under the header,
+   and give the edge its own layer so it is always drawn on top. */
+.hero.hero--carousel { z-index: 0; }
+body.header-solid .site-header::after { transform: translateZ(0); }
 .hero--carousel .carousel__track {
   -webkit-mask: linear-gradient(#000, #000) top / 100% calc(100% - var(--hero-curve) + 1px) no-repeat, radial-gradient(75% 100% at 50% 0, #000 99.5%, transparent 100%) bottom / 100% var(--hero-curve) no-repeat;
   mask: linear-gradient(#000, #000) top / 100% calc(100% - var(--hero-curve) + 1px) no-repeat, radial-gradient(75% 100% at 50% 0, #000 99.5%, transparent 100%) bottom / 100% var(--hero-curve) no-repeat;
