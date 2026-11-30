@@ -806,3 +806,9 @@ main:has(> :is(.section--reviews, .cta-band):last-child) + .site-footer { margin
   .hero--carousel .hero__tagline { font-size: 0.72rem; bottom: calc(var(--hero-curve) + 0.75rem); }
 }
 @media (min-width: 56em) { .hero--carousel .carousel__slide > .container { width: min(100% - 2 * (var(--gutter) + clamp(2.5rem, 4vw, 4rem)), 74rem); } } /* room for the side arrows */
+/* Tag line bubble: hand-drawn, uneven outline (white fill, ink line in the slide's text colour) instead of a smooth pill */
+.hero--carousel .hero__tagline { background: none; border-radius: 0; padding: 1rem 2.25rem; }
+.hero__tagline > span { position: relative; }
+.hero__tagline-shape { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hero__tagline-shape path { fill: var(--white); stroke: var(--sw-ink, var(--pink-dark)); stroke-width: 2.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+@media (max-width: 55.99em) { .hero--carousel .hero__tagline { padding: 0.9rem 1.5rem; } }

@@ -79,7 +79,7 @@ $t = static fn (string $key, string $default) => trim((string) cm_field($key)) !
             <button type="button" class="carousel__btn carousel__btn--next" data-carousel-next aria-label="<?php esc_attr_e('Next book', 'cocomarshmallow'); ?>"><?php echo cm_hand_arrow('right'); ?></button>
             <?php endif; ?>
         </div>
-        <h1 id="hero-heading" class="hero__kicker hero__tagline"><?php echo esc_html($t('home_kicker', 'Our books are written and illustrated by Bath based writer and illustrator')); ?></h1>
+        <h1 id="hero-heading" class="hero__kicker hero__tagline"><svg class="hero__tagline-shape" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M24 5.5C118 2.2 276 3.6 377 7.2C394.5 8.6 398.2 24.5 396.4 35.8C394.6 49.6 386.2 55.4 371 55.1C268 58.4 131 57.2 27.5 54.1C10.8 53.2 3.2 44.6 4.1 30.2C4.9 15.4 9.6 6.8 26.5 4.1"/></svg><span><?php echo esc_html($t('home_kicker', 'Our books are written and illustrated by Bath based writer and illustrator')); ?></span></h1>
     </section>
 
     <section class="section section--white" aria-labelledby="featured-heading">
