@@ -205,11 +205,14 @@ main:focus { outline: none; }
 .section__title { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0; position: relative; padding-bottom: 0.4rem; }
 .section__title::after { content: ""; display: block; width: 4.5rem; height: 6px; margin-top: 0.4rem; border-radius: 6px; background: linear-gradient(90deg, var(--orange) 0 50%, var(--green) 50%); }
 
+/* Banner artwork: wide version on desktop, taller crop on phones (both have white space at the top for the header) */
+.page-hero { --banner-img: url("../img/banner-desktop.webp"); }
+@media (max-width: 40em) { .page-hero { --banner-img: url("../img/banner-mobile.webp"); } }
 .page-hero {
   position: relative; display: flex; align-items: center; margin-bottom: 0; color: var(--white);
   min-height: clamp(15rem, 23vw, 34rem);
   padding-block: 6.5rem var(--banner-curve);
-  background: var(--blue-soft) url("../img/banner-clean.webp") right bottom / cover no-repeat;
+  background: var(--blue-soft) var(--banner-img) right bottom / cover no-repeat;
   clip-path: var(--banner-arc);
 }
 /* Banner version: the white fade behind the logo/menu runs down to the top of the 'Promoting early emotional
@@ -218,7 +221,7 @@ main:focus { outline: none; }
 .page-hero:not(.page-hero--pink) {
   background:
     linear-gradient(rgb(255 255 255 / 0.9) 0%, rgb(255 255 255 / 0.6) 55%, rgb(255 255 255 / 0) 100%) top / 100% min(calc(100% - 14.3vw), 42.7%) no-repeat,
-    var(--blue-soft) url("../img/banner-clean.webp") right bottom / cover no-repeat;
+    var(--blue-soft) var(--banner-img) right bottom / cover no-repeat;
 }
 body:has(.page-hero:not(.page-hero--pink)) .site-header { background: transparent; }
 .page-hero > .container { position: relative; }
@@ -485,7 +488,7 @@ body.header-solid:has(:is(.page-hero--pink, .hero--top)) .cart-link__count { bac
   body.header-solid:has(:is(.page-hero--pink, .hero--top)) .primary-nav a[aria-current] { background: var(--blue-soft); color: var(--ink); }
   body.header-solid:has(:is(.page-hero--pink, .hero--top)) .primary-nav a:hover { color: var(--pink-dark); }
 }
-body.header-solid .page-hero:not(.page-hero--pink) { background: var(--blue-soft) url("../img/banner-clean.webp") right bottom / cover no-repeat; }
+body.header-solid .page-hero:not(.page-hero--pink) { background: var(--blue-soft) var(--banner-img) right bottom / cover no-repeat; }
 
 /* About photos: right column, square corners, captions below (never overlaid) */
 .about-side { display: grid; gap: 1.5rem; }
