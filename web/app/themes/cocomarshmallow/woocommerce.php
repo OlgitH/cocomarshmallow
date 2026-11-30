@@ -11,20 +11,19 @@ get_header();
     <header class="page-hero<?php echo $pink_hero ? ' page-hero--pink' . cm_hero_swatch($banner_page > 0 ? $banner_page : (int) wc_get_page_id('shop')) : ''; ?>">
         <div class="container container--wide">
             <?php cm_breadcrumbs(); ?>
-            <?php $tag = is_product() ? 'p' : 'h1'; // the product template supplies its own H1 ?>
-            <<?php echo $tag; ?> class="page-hero__title">
+            <?php if (!is_product()) : // the product template supplies its own H1 (the book's name) ?>
+            <h1 class="page-hero__title">
                 <?php
                 if (is_shop()) {
                     esc_html_e('Books', 'cocomarshmallow');
-                } elseif (is_product()) {
-                    esc_html_e('Book details', 'cocomarshmallow');
                 } elseif (is_product_taxonomy()) {
                     single_term_title();
                 } else {
                     the_title();
                 }
                 ?>
-            </<?php echo $tag; ?>>
+            </h1>
+            <?php endif; ?>
         </div>
     </header>
     <div class="section">

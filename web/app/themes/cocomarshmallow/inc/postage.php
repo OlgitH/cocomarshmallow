@@ -3,13 +3,13 @@ defined('ABSPATH') || exit;
 
 /**
  * Postage and delivery page: created once (never overwritten, so edits in the dashboard stick),
- * linked from the footer, plus a "we post on Monday and Thursday" notice before purchase.
+ * linked from the footer, plus a "we post on Wednesday and Saturday" notice before purchase.
  */
 add_action('init', static function () {
     if (get_option('cm_postage_page_v1') || get_page_by_path('postage-and-delivery')) {
         return;
     }
-    $content = "<h2>UK delivery</h2>\n<p>We post orders on Monday and Thursday each week. All orders are sent via Royal Mail standard 2nd class. If you would like your book to be posted 1st class, please be sure to choose this option at check out. The estimated shipping time for 2nd class within the UK is 3-5 working days but this is a guide and not guaranteed. It is the customer's responsibility to order in good time. Please ensure your delivery address is correct as we can not take responsibility for undelivered items where the delivery address has been supplied incorrectly.</p>\n<h2>Christmas orders</h2>\n<p>To ensure delivery before Christmas, please place your order before <strong>Friday 18th December</strong>.</p>";
+    $content = "<h2>UK delivery</h2>\n<p>We post orders on Wednesday and Saturday each week, via Royal Mail. At checkout you can choose 2nd class (aims for 2-3 working days after dispatch), 1st class (aims for next working day after dispatch) or free local collection. Delivery times are a guide and not guaranteed. It is the customer's responsibility to order in good time.</p>\n<h2>Christmas orders</h2>\n<p>To ensure delivery before Christmas, please place your order before <strong>Friday 18th December</strong>.</p>";
     if (wp_insert_post(['post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Postage and delivery', 'post_name' => 'postage-and-delivery', 'post_content' => $content])) {
         update_option('cm_postage_page_v1', 1);
     }
@@ -27,7 +27,7 @@ function cm_postage_notice(): void
         return;
     }
     $url = cm_postage_url();
-    echo '<p class="cm-post-days">' . esc_html__('We post out on a Monday and Thursday each week.', 'cocomarshmallow');
+    echo '<p class="cm-post-days">' . esc_html__('We post out on a Wednesday and Saturday each week.', 'cocomarshmallow');
     if ($url) {
         echo ' <a href="' . esc_url($url) . '">' . esc_html__('Postage and delivery', 'cocomarshmallow') . '</a>';
     }

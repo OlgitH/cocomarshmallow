@@ -184,3 +184,42 @@ add_action('template_redirect', static function () {
         exit;
     }
 });
+
+/**
+ * Book page: the full description sits directly under the price (in place of the short description),
+ * so the tabs underneath are just Reviews.
+ */
+add_action('wp', static function () {
+    if (!function_exists('is_product') || !is_product()) {
+        return;
+    }
+    remove_action('woocommerce_single_product_summary', 'woocommerce_template_single_excerpt', 20);
+    add_action('woocommerce_single_product_summary', static function () {
+        $content = get_post_field('post_content', get_the_ID());
+        if (trim((string) $content) === '') {
+            woocommerce_template_single_excerpt(); // no description yet: fall back to the short one
+            return;
+        }
+        echo '<div class="woocommerce-product-details__short-description book-description">' . apply_filters('the_content', $content) . '</div>';
+    }, 20);
+});
+add_filter('woocommerce_product_tabs', static function ($tabs) {
+    unset($tabs['description'], $tabs['additional_information']);
+    return $tabs;
+}, 98);
+
+/** Shop grid: just the cover, name and price, then "Buy now" and "Read more" (coming-soon books: "Read more" only). */
+remove_action('woocommerce_after_shop_loop_item', 'woocommerce_template_loop_add_to_cart', 10);
+add_action('woocommerce_after_shop_loop_item', static function () {
+    global $product;
+    if (!$product instanceof WC_Product) {
+        return;
+    }
+    $name = '<span class="screen-reader-text">: ' . esc_html($product->get_name()) . '</span>';
+    echo '<p class="loop-actions">';
+    if (!cm_is_coming_soon($product) && $product->is_purchasable() && $product->is_in_stock()) {
+        echo '<a class="button button--small" href="' . esc_url(cm_buy_now_url($product)) . '" rel="nofollow">' . esc_html__('Buy now', 'cocomarshmallow') . $name . '</a> ';
+    }
+    echo '<a class="button button--small button--outline" href="' . esc_url($product->get_permalink()) . '">' . esc_html__('Read more', 'cocomarshmallow') . $name . '</a>';
+    echo '</p>';
+}, 10);

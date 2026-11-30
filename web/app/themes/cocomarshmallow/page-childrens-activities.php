@@ -53,7 +53,7 @@ get_header();
         <?php elseif ($get_id && !cm_has_download_access() && $valid($get_id)) : ?>
             <form id="download-form" class="form download-panel" method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" novalidate>
                 <h3><?php echo esc_html(sprintf(__('Get “%s”', 'cocomarshmallow'), get_the_title($get_id))); ?></h3>
-                <p><?php esc_html_e('Pop in your name and email and your download will be ready straight away.', 'cocomarshmallow'); ?></p>
+                <p><?php esc_html_e('Pop in your name and email here for access to all our free downloads. They’ll be ready straight away.', 'cocomarshmallow'); ?></p>
                 <?php if ($dl_err) : ?>
                     <p class="notice notice--error" role="alert"><?php echo esc_html($dl_err === 'invalid' ? __('Please enter your name and a valid email address.', 'cocomarshmallow') : __('Sorry, something went wrong. Please try again.', 'cocomarshmallow')); ?></p>
                 <?php endif; ?>
@@ -78,8 +78,8 @@ get_header();
                 <p class="form__note"><?php
                     $privacy = get_privacy_policy_url();
                     echo $privacy
-                        ? wp_kses_post(sprintf(__('We’ll only use your details to send you this download, and to email you news if you tick the box. See our <a href="%s">privacy policy</a>.', 'cocomarshmallow'), esc_url($privacy)))
-                        : esc_html__('We’ll only use your details to send you this download, and to email you news if you tick the box.', 'cocomarshmallow'); ?></p>
+                        ? wp_kses_post(sprintf(__('We’ll only email you news if you tick the box. See our <a href="%s">privacy policy</a>.', 'cocomarshmallow'), esc_url($privacy)))
+                        : esc_html__('We’ll only email you news if you tick the box.', 'cocomarshmallow'); ?></p>
                 <button class="button" type="submit"><?php esc_html_e('Get my download', 'cocomarshmallow'); ?></button>
                 <a class="button button--outline" href="<?php echo esc_url(get_permalink($act_page_id)); ?>"><?php esc_html_e('Cancel', 'cocomarshmallow'); ?></a>
             </form>

@@ -192,7 +192,7 @@ main:focus { outline: none; }
 .hero__media { display: flex; justify-content: center; }
 .hero__cover {
   width: min(100%, 26rem); aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--radius);
-  box-shadow: 0 14px 40px rgb(0 0 0 / 0.25); transform: rotate(2deg);
+  box-shadow: 0 14px 40px rgb(0 0 0 / 0.25);
 }
 @media (min-width: 56em) {
   .hero__inner { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 4rem; }
@@ -238,7 +238,7 @@ body:has(.page-hero:not(.page-hero--pink)) .site-header { background: transparen
 .page-hero--pink .button { background: var(--white); border-color: var(--white); color: var(--pink-dark); }
 .page-hero--pink .button--outline { background: transparent; color: var(--white); }
 .page-hero--pink :focus-visible { outline-color: var(--white); box-shadow: 0 0 0 6px var(--pink-dark); }
-.page-hero--pink .page-hero__art { box-shadow: 0 14px 40px rgb(0 0 0 / 0.25); transform: rotate(2deg); }
+.page-hero--pink .page-hero__art { box-shadow: 0 14px 40px rgb(0 0 0 / 0.25); }
 .page-hero__title { font-size: clamp(2rem, 5vw, 3.2rem); margin: 0; }
 .page-hero__lead { margin-top: 1rem; font-size: 1.15rem; }
 .page-hero__split { display: grid; gap: 2rem; align-items: center; }
@@ -341,6 +341,11 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px
 .woocommerce-ordering select { width: auto; }
 .woocommerce ul.products li.product .price { display: block; padding: 0 1.25rem; margin-bottom: 1rem; font-weight: 700; color: var(--pink-dark); }
 .woocommerce ul.products li.product .button { margin: auto 1.25rem 0; align-self: flex-start; }
+.woocommerce ul.products li.product .loop-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: auto 1.25rem 0; }
+.woocommerce ul.products li.product .loop-actions .button { margin: 0; }
+.woocommerce ul.products li.product .loop-actions .button--outline { background: transparent; color: var(--pink-dark); border-color: var(--pink-dark); }
+.woocommerce ul.products li.product .loop-actions .button--outline:hover { background: var(--pink-dark); color: var(--white); }
+.single-product .page-hero--pink { padding-bottom: calc(var(--banner-curve) + 0.5rem); } /* no title in the book page header, so keep it short */
 .woocommerce a.button, .woocommerce button.button, .woocommerce input.button, .woocommerce #respond input#submit,
 .woocommerce a.button.alt, .woocommerce button.button.alt, .wc-block-components-button:not(.is-link) {
   display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0.7rem 1.6rem;
@@ -602,7 +607,7 @@ body.header-solid .site-header::after {
 .download-panel h3 { margin-top: 0; }
 .download-panel .button + .button, .download-panel p .button + .button { margin-left: 0.5rem; }
 .form__row--check label { display: flex; gap: 0.6rem; align-items: flex-start; font-weight: 400; }
-.form__row--check input { width: auto; margin-top: 0.3rem; }
+.form__row--check input { width: 1.6rem; height: 1.6rem; flex: none; margin-top: 0.05rem; accent-color: var(--pink-dark); } /* big enough to tap easily on phones */
 .form__note { font-size: 0.9rem; }
 .downloads-join { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin: 0 0 1.5rem; }
 
