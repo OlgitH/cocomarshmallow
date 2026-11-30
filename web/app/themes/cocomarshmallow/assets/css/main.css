@@ -814,3 +814,10 @@ main:has(> :is(.section--reviews, .cta-band):last-child) + .site-footer { margin
 .home-intro__links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
 @media (min-width: 56em) { .home-intro__inner { grid-template-columns: auto minmax(0, 36rem); justify-content: center; align-items: center; column-gap: 2.5rem; } } /* bubble and blurb side by side, centred as a pair */
 .home-intro + .section { padding-top: 0; } /* two white sections in a row: no double gap */
+/* "Latest book" / "Coming soon" label: the white pill the tag line used to have */
+.hero--carousel .hero__label {
+  display: inline-block; margin: 0 0 1rem; padding: 0.3rem 1rem;
+  background: var(--white); color: var(--sw-ink, var(--pink-dark)); border-radius: 999px;
+  font-size: 0.95rem; font-style: normal; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+}
+@media (max-width: 55.99em) { .hero--carousel .hero__label { font-size: 0.78rem; margin-bottom: 0.6rem; } }
