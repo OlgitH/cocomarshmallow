@@ -826,3 +826,21 @@ main:has(> :is(.section--reviews, .cta-band):last-child) + .site-footer { margin
 .hand-bubble { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; overflow: visible; }
 .hand-bubble path { fill: var(--white); }
 .hero__label > span { position: relative; z-index: 1; }
+
+/* Book page: "Leave a review" button; the review form lives on its own page (?review=1) */
+.leave-review { margin: 1.25rem 0 0; }
+.review-thanks { margin: 1.25rem 0 0; }
+.review-page { max-width: 44rem; }
+.review-page__title { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0.5rem 0 1.5rem; }
+.single-product .leave-review .button--outline { background: transparent; color: var(--pink-dark); border-color: var(--pink-dark); }
+.single-product .leave-review .button--outline:hover { background: var(--pink-dark); color: var(--white); }
+/* Review form: clickable stars instead of "1 of 5 stars" text links (link text stays for screen readers) */
+.comment-form-rating .stars { margin: 0.25rem 0 0; }
+.comment-form-rating .stars span { display: inline-flex; gap: 0.15rem; }
+.comment-form-rating .stars a { font-size: 0; line-height: 1; text-decoration: none; border-radius: 0.3rem; }
+.comment-form-rating .stars a::before { content: "★"; font-size: 2.2rem; color: var(--blue); transition: color 0.1s; }
+.comment-form-rating .stars span:hover a::before,
+.comment-form-rating .stars.selected a::before { color: var(--pink); }
+.comment-form-rating .stars span a:hover ~ a::before,
+.comment-form-rating .stars.selected:not(:hover) a.active ~ a::before { color: var(--blue); }
+.comment-form-rating .stars a:focus-visible { outline: 3px solid var(--pink-dark); outline-offset: 2px; }

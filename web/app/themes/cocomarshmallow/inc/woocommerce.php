@@ -204,7 +204,7 @@ add_action('wp', static function () {
     }, 20);
 });
 add_filter('woocommerce_product_tabs', static function ($tabs) {
-    unset($tabs['description'], $tabs['additional_information']);
+    unset($tabs['description'], $tabs['additional_information'], $tabs['reviews']); // reviews have their own page: see cm_is_review_page()
     return $tabs;
 }, 98);
 
@@ -223,3 +223,40 @@ add_action('woocommerce_after_shop_loop_item', static function () {
     echo '<a class="button button--small button--outline" href="' . esc_url($product->get_permalink()) . '">' . esc_html__('Read more', 'cocomarshmallow') . $name . '</a>';
     echo '</p>';
 }, 10);
+
+/**
+ * Reviews: not on the book page. A "Leave a review" button opens the book's own review page (?review=1),
+ * which shows the review form and any reviews; after posting, the visitor is sent back to the book with a thank you.
+ */
+function cm_is_review_page(): bool
+{
+    return function_exists('is_product') && is_product() && isset($_GET['review']);
+}
+
+add_action('woocommerce_single_product_summary', static function () {
+    global $product;
+    if (!$product instanceof WC_Product || cm_is_coming_soon($product) || !comments_open($product->get_id()) || get_option('woocommerce_enable_reviews') !== 'yes') {
+        return;
+    }
+    if (isset($_GET['reviewed'])) {
+        echo '<p class="notice notice--success review-thanks" role="status">' . esc_html__('Thank you for your review! It will appear once we’ve had a look at it.', 'cocomarshmallow') . '</p>';
+    }
+    echo '<p class="leave-review"><a class="button button--outline" href="' . esc_url(add_query_arg('review', '1', $product->get_permalink())) . '">' . esc_html__('Leave a review', 'cocomarshmallow') . '</a></p>';
+}, 38);
+
+// After posting a review, go back to the book page (not to the review page) with a thank you.
+add_filter('comment_post_redirect', static function ($location, $comment) {
+    if ($comment && get_post_type($comment->comment_post_ID) === 'product') {
+        return add_query_arg('reviewed', '1', get_permalink($comment->comment_post_ID));
+    }
+    return $location;
+}, 10, 2);
+
+// The review page is a form, not something for search engines.
+add_filter('wp_robots', static function ($robots) {
+    if (cm_is_review_page()) {
+        $robots['noindex'] = true;
+        $robots['follow'] = true;
+    }
+    return $robots;
+});
