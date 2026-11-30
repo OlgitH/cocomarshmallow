@@ -19,7 +19,7 @@ $t = static fn (string $key, string $default) => trim((string) cm_field($key)) !
     $page_sw  = (string) get_post_meta(get_the_ID(), 'hero_colour', true);
     $slide_sw = static fn ($b) => cm_swatch_class((string) get_post_meta($b->get_id(), 'carousel_colour', true) ?: $page_sw); // each book's own colour, else the page's
     ?>
-    <section class="hero<?php echo ($show_banner ? '' : ' hero--top') . ' hero--carousel' . ($books ? $slide_sw($books[0]) : cm_swatch_class($page_sw)); ?>" aria-labelledby="hero-heading">
+    <section class="hero<?php echo ($show_banner ? '' : ' hero--top') . ' hero--carousel' . ($books ? $slide_sw($books[0]) : cm_swatch_class($page_sw)); ?>" aria-label="<?php esc_attr_e('Our books', 'cocomarshmallow'); ?>">
         <div class="carousel" data-carousel role="group" aria-roledescription="carousel" aria-label="<?php esc_attr_e('Our books', 'cocomarshmallow'); ?>">
             <ul class="carousel__track" role="list">
             <?php if ($books) : foreach ($books as $i => $book) :
@@ -79,7 +79,26 @@ $t = static fn (string $key, string $default) => trim((string) cm_field($key)) !
             <button type="button" class="carousel__btn carousel__btn--next" data-carousel-next aria-label="<?php esc_attr_e('Next book', 'cocomarshmallow'); ?>"><?php echo cm_hand_arrow('right'); ?></button>
             <?php endif; ?>
         </div>
-        <h1 id="hero-heading" class="hero__kicker hero__tagline"><svg class="hero__tagline-shape" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M24 5.5C118 2.2 276 3.6 377 7.2C394.5 8.6 398.2 24.5 396.4 35.8C394.6 49.6 386.2 55.4 371 55.1C268 58.4 131 57.2 27.5 54.1C10.8 53.2 3.2 44.6 4.1 30.2C4.9 15.4 9.6 6.8 26.5 4.1"/></svg><span><?php echo esc_html($t('home_kicker', 'Our books are written and illustrated by Bath based writer and illustrator')); ?></span></h1>
+    </section>
+
+    <?php
+    $intro_default = "Alongside our picture books you’ll find free colouring sheets and activities to download and print, a gallery of artwork sent in by our young readers, and resources for nurseries and preschools. Everything is designed to help little ones explore their feelings with Coco Marshmallow and her friends.";
+    $links = array_filter([
+        ['url' => home_url('/childrens-activities/'), 'label' => __('Free activities', 'cocomarshmallow')],
+        ['url' => cm_art_gallery_url(), 'label' => __('Children’s art gallery', 'cocomarshmallow')],
+        ['url' => home_url('/resources-for-nurseries/'), 'label' => __('For nurseries and preschools', 'cocomarshmallow')],
+    ]);
+    ?>
+    <section class="section section--white home-intro" aria-labelledby="hero-heading">
+        <div class="container container--wide home-intro__inner">
+            <h1 id="hero-heading" class="section__title home-intro__title"><?php echo esc_html($t('home_kicker', 'Our books are written and illustrated by Bath based writer and illustrator')); ?></h1>
+            <div class="home-intro__body">
+                <div class="prose"><?php echo wp_kses_post(wpautop($t('home_intro', $intro_default))); ?></div>
+                <ul class="home-intro__links" role="list">
+                    <?php foreach ($links as $l) : ?><li><a class="button button--small button--outline" href="<?php echo esc_url($l['url']); ?>"><?php echo esc_html($l['label']); ?></a></li><?php endforeach; ?>
+                </ul>
+            </div>
+        </div>
     </section>
 
     <section class="section section--white" aria-labelledby="featured-heading">
