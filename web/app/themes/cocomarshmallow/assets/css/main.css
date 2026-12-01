@@ -917,4 +917,11 @@ body.header-solid .site-header::after { transform: translateZ(0); }
 }
 
 /* Solid header: the wobbly edge adds ~0.3rem of white under the bar, so nudge the menu, icons and toggle down to look centred in the visible white */
-body.header-solid .site-header :is(.primary-nav, .social--header, .nav-toggle) { position: relative; top: 0.2rem; }
+body.header-solid .site-header :is(.social--header, .nav-toggle) { position: relative; top: 0.2rem; }
+@media (min-width: 56em) { body.header-solid .site-header .primary-nav { position: relative; top: 0.2rem; } } /* desktop only: on phones the open menu is an absolute overlay */
+
+/* Larger screens: a little less space above the page hero text (pink and banner heroes alike); phones unchanged */
+@media (min-width: 56em) {
+  body.header-solid .page-hero { padding-top: 5rem; }
+  body.header-solid .page-hero--pink, body.header-solid .hero.hero--top:not(.hero--carousel) { padding-top: 5.5rem; }
+}
