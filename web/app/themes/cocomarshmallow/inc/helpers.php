@@ -35,7 +35,7 @@ function cm_icon(string $name): string
         'youtube'   => '<path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/>',
         'download'  => '<path d="M12 3v11.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6V3h2zM4 19h16v2H4v-2z"/>',
         'heart'     => '<path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.8 5 6.1 5c1.9 0 3.2 1 3.9 2.2h.0C10.7 6 12 5 13.9 5c3.3 0 5.2 3.4 3.7 6.8C19.5 16.4 12 21 12 21z"/>',
-        'cart'      => '<path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2h3.3l.7 3H21l-2.2 9H7.2L4 4H1V2zm5.1 5 1.6 5h9.5l1.2-5H6.1z"/>',
+        'cart'      => '<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M2.5 3.5h1.7l3 11h11.6l2.2-8H5"/><circle cx="8.6" cy="19.6" r="1.9"/><circle cx="17.4" cy="19.6" r="1.9"/>',
     ];
     if (!isset($paths[$name])) {
         return '';

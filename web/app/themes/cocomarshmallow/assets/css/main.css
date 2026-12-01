@@ -115,7 +115,7 @@ main:focus { outline: none; }
 .site-header { position: absolute; top: 0; left: 0; right: 0; z-index: 20; /* one continuous white fade across the whole header (logo + menu) for contrast over the artwork */
   background: linear-gradient(rgb(255 255 255 / 0.85) 0%, rgb(255 255 255 / 0.6) 55%, rgb(255 255 255 / 0) 100%); padding-bottom: 1.5rem; }
 .admin-bar .site-header { top: 0; }
-.site-header__inner { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; padding-block: 0.75rem 0; }
+.site-header__inner { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; padding-block: 0.25rem 0; }
 .brand { display: inline-flex; align-items: center; gap: 0.75rem; color: var(--ink); text-decoration: none; }
 .brand:hover { color: var(--pink-dark); }
 .site-header .brand__logo { display: block; width: auto; height: 5.8rem; max-width: 100%; }
@@ -155,7 +155,7 @@ main:focus { outline: none; }
   .nav-toggle { display: none; }
   .primary-nav { display: flex; align-items: center; justify-content: flex-end; width: auto; margin-left: auto; order: 2; padding: 0; }
   .primary-nav .menu { display: flex; flex-wrap: nowrap; justify-content: center; gap: 0.25rem; }
-  .site-header__inner { flex-wrap: nowrap; gap: 1.5rem; padding-block: 0.5rem 0; }
+  .site-header__inner { flex-wrap: nowrap; gap: 1.5rem; padding-block: 0 0; }
   .site-header .brand__logo { height: 5.4rem; }
   .social--header { order: 3; }
   /* Menu never wraps: main.js sets --nav-scale (<1) only when the full-size menu would not fit on one line */
@@ -529,12 +529,12 @@ body.header-solid .site-header .brand__logo { height: 6.4rem; max-width: none; }
   body.header-solid .site-header .brand__logo { height: 7.4rem; }
 }
 /* Shorter solid header bar (logo size mostly kept, so it overhangs more) */
-body.header-solid .site-header { padding-bottom: 0.4rem; }
-body.header-solid .site-header__inner { padding-block: 0.4rem 0; }
-body.header-solid .site-header .brand { height: 3rem; }
+body.header-solid .site-header { padding-bottom: 0; } /* bar height comes from .brand alone, so the menu (centred on it) sits in the vertical middle of the bar */
+body.header-solid .site-header__inner { padding-block: 0 0; }
+body.header-solid .site-header .brand { height: 3.4rem; }
 body.header-solid .site-header .brand__logo { height: 5.6rem; }
 @media (min-width: 56em) {
-  body.header-solid .site-header .brand { height: 3.2rem; }
+  body.header-solid .site-header .brand { height: 3.6rem; }
   body.header-solid .site-header .brand__logo { height: 6.6rem; }
 }
 /* Clear the overhanging logo */
@@ -914,3 +914,6 @@ body.header-solid .site-header::after { transform: translateZ(0); }
 @media (max-width: 40em) {
   .page-hero:not(.page-hero--pink) .page-hero__title { max-width: 62%; line-height: 1.1; text-shadow: 0 0 4px rgb(255 255 255 / 0.95), 0 0 14px rgb(255 255 255 / 0.9), 0 0 28px rgb(255 255 255 / 0.7); }
 }
+
+/* Solid header: the wobbly edge adds ~0.3rem of white under the bar, so nudge the menu, icons and toggle down to look centred in the visible white */
+body.header-solid .site-header :is(.primary-nav, .social--header, .nav-toggle) { position: relative; top: 0.2rem; }
