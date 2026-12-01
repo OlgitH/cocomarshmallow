@@ -32,7 +32,7 @@ $t = static fn (string $key, string $default) => trim((string) cm_field($key)) !
                 <li class="carousel__slide<?php echo esc_attr($slide_sw($book)); ?>" data-swatch="<?php echo esc_attr(trim($slide_sw($book))); ?>" role="group" aria-roledescription="slide" aria-label="<?php echo esc_attr(sprintf(__('%1$d of %2$d', 'cocomarshmallow'), $i + 1, $count)); ?>">
                     <div class="container container--wide hero__inner">
                         <div class="hero__text">
-                            <p class="hero__label"><?php echo cm_hand_bubble(); ?><span><?php echo esc_html($soon ? __('Coming soon', 'cocomarshmallow') : ($is_latest ? $t('home_latest_label', 'Latest book') : __('Book', 'cocomarshmallow'))); ?></span></p>
+                            <p class="hero__label"><?php echo cm_hand_bubble(); ?><span><?php echo esc_html($soon ? __('New book coming soon', 'cocomarshmallow') : ($is_latest ? $t('home_latest_label', 'Latest book') : __('Book', 'cocomarshmallow'))); ?></span></p>
                             <h2 class="hero__title"><?php echo esc_html($book->get_name()); ?></h2>
                             <?php if ($blurb) : ?><p class="hero__blurb"><?php echo wp_kses_post(nl2br(esc_html($blurb))); ?></p><?php endif; ?>
                             <p class="hero__actions">
@@ -93,6 +93,7 @@ $t = static fn (string $key, string $default) => trim((string) cm_field($key)) !
         <div class="container container--wide home-intro__inner">
             <h1 id="hero-heading" class="home-intro__title"><svg class="home-intro__bubble" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M30 12C120 3 280 6 368 14C391 17 397 40 396 92C395 150 392 186 362 189C262 197 132 196 36 188C12 186 4 160 4 100C4 44 8 16 30 12Z"/></svg><span><?php echo esc_html($t('home_kicker', 'Our books are written and illustrated by a Bath-based writer and illustrator')); ?></span></h1>
             <div class="home-intro__body">
+                <h2 class="home-intro__heading"><?php echo esc_html($t('home_intro_heading', 'Children’s books and resources from Bath, Somerset')); ?></h2>
                 <div class="prose"><?php echo wp_kses_post(wpautop($t('home_intro', $intro_default))); ?></div>
                 <ul class="home-intro__links" role="list">
                     <?php foreach ($links as $l) : ?><li><a class="button button--small button--outline" href="<?php echo esc_url($l['url']); ?>"><?php echo esc_html($l['label']); ?></a></li><?php endforeach; ?>

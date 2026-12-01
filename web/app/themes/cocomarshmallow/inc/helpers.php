@@ -16,7 +16,7 @@ function cm_field(string $name, $post_id = null)
 /** Public contact address (Site settings > Email, else the shared Gmail until a proper domain address is set up). */
 function cm_contact_email(): string
 {
-    return trim((string) cm_field('contact_email', 'option')) ?: 'cocomarshmallowbooks@gmail.com';
+    return trim((string) cm_field('contact_email', 'option')) ?: 'hello@cocomarshmallow.co.uk';
 }
 
 function cm_asset(string $path): string

@@ -20,21 +20,21 @@ while (have_posts()) : the_post(); ?>
         ?>
         <?php $is_about = is_page('about'); $has_sections = !$is_about && !empty(cm_field('page_sections')); ?>
         <?php if ($has_sections) : cm_render_sections(); else : ?>
-        <div class="container container--wide section<?php echo $is_about ? ' has-aside' : ''; ?>">
+        <div class="container container--wide section<?php echo $is_about ? ' about-main' : ''; ?>">
             <?php
             // About page: pull the photo gallery out of the copy and show it in the right-hand column.
-            $photos = '';
+            $photos = [];
             $more = '';
             $about_intro = $is_about ? trim((string) cm_field('about_intro')) : '';
-            $render_photos = static function ($rows): string {
-                $out = '';
+            $render_photos = static function ($rows): array {
+                $out = [];
                 foreach ((array) $rows as $row) {
                     $id = (int) ($row['image'] ?? 0);
                     if (!$id) {
                         continue;
                     }
                     $caption = trim((string) ($row['caption'] ?? ''));
-                    $out .= '<figure class="wp-block-image">' . wp_get_attachment_image($id, 'large')
+                    $out[] = '<figure class="wp-block-image">' . wp_get_attachment_image($id, 'large')
                         . ($caption !== '' ? '<figcaption class="wp-element-caption">' . esc_html($caption) . '</figcaption>' : '') . '</figure>';
                 }
                 return $out;
@@ -42,7 +42,7 @@ while (have_posts()) : the_post(); ?>
             if ($is_about && $about_intro !== '') {
                 // Content comes from the ACF fields (About page content).
                 $photos = $render_photos(cm_field('about_photos'));
-                $more = $render_photos(cm_field('about_more_photos'));
+                $more = implode('', $render_photos(cm_field('about_more_photos')));
                 $body = apply_filters('the_content', $about_intro);
             } elseif ($is_about) {
                 // Fallback: legacy editor content with a gallery block.
@@ -53,7 +53,7 @@ while (have_posts()) : the_post(); ?>
                         foreach ($block['innerBlocks'] as $img) {
                             $file = basename((string) get_attached_file((int) ($img['attrs']['id'] ?? 0)));
                             if (str_starts_with($file, 'about-story-time') || str_starts_with($file, 'about-illustration')) {
-                                $photos .= render_block($img);
+                                $photos[] = render_block($img);
                             } else {
                                 $more .= render_block($img);
                             }
@@ -67,10 +67,37 @@ while (have_posts()) : the_post(); ?>
                 $body = apply_filters('the_content', get_the_content());
             }
             ?>
-            <div class="entry__content prose"><?php echo $body; ?></div>
-            <?php if ($is_about) : ?>
-                <div class="about-side">
-                    <div class="about-photos"><?php echo $photos; ?></div>
+            <?php if ($is_about && $photos) :
+                // About page: each portrait sits beside the paragraph it belongs with (first paragraph with the
+                // first portrait, and so on), alternating sides. Headings stay with the paragraph after them;
+                // any paragraphs beyond the number of portraits follow as a centred closing note under the pairs.
+                preg_match_all('#<(p|h[2-6]|ul|ol|blockquote|figure)\b.*?</\1>#s', $body, $m);
+                $chunks = [];
+                $pending = '';
+                foreach ($m[0] as $el) {
+                    if (preg_match('#^<h[2-6]#', $el)) { $pending .= $el; continue; }
+                    $chunks[] = $pending . $el;
+                    $pending = '';
+                }
+                if ($pending !== '') { $chunks[] = $pending; }
+                if (!$chunks) { $chunks = [$body]; }
+                $n = min(count($photos), count($chunks));
+                $groups = array_slice($chunks, 0, $n);
+                $outro  = implode('', array_slice($chunks, $n));
+                ?>
+                <div class="about-story">
+                    <?php foreach ($groups as $i => $text) : ?>
+                        <div class="about-story__row<?php echo $i % 2 ? ' about-story__row--flip' : ''; ?>">
+                            <div class="about-story__photo"><?php echo $photos[$i]; ?></div>
+                            <div class="about-story__text entry__content prose">
+                                <?php echo $text; ?>
+                                <?php if ($i === count($groups) - 1 && count($photos) > $n) : // spare portraits go under the last paragraph ?>
+                                    <div class="about-story__extra"><?php echo implode('', array_slice($photos, $n)); ?></div>
+                                <?php endif; ?>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                    <?php if ($outro !== '') : ?><div class="about-story__outro entry__content prose"><?php echo $outro; ?></div><?php endif; ?>
                     <?php if ($follow) : ?>
                 <aside class="follow-us" aria-labelledby="follow-us-heading">
                     <h2 id="follow-us-heading" class="follow-us__title"><?php esc_html_e('Follow us on socials', 'cocomarshmallow'); ?></h2>
@@ -87,6 +114,8 @@ while (have_posts()) : the_post(); ?>
                 </aside>
                     <?php endif; ?>
                 </div>
+            <?php else : ?>
+            <div class="entry__content prose"><?php echo $body; ?></div>
             <?php endif; ?>
         </div>
         <?php endif; /* sections vs content */ ?>

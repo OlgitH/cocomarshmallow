@@ -18,3 +18,4 @@ require_once __DIR__ . '/inc/downloads.php';
 require_once __DIR__ . '/inc/woocommerce.php';
 require_once __DIR__ . '/inc/postage.php';
 require_once __DIR__ . '/inc/gallery-seed.php';
+require_once __DIR__ . '/inc/content-seed.php';

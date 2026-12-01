@@ -657,6 +657,34 @@ body.header-solid .site-header::after {
 @media (min-width: 56em) { .about-side .about-photos { grid-template-columns: 1fr; } }
 .about-side { position: static; }
 
+/* About page: each portrait beside the paragraph it belongs with, alternating sides (photo above the text on phones),
+   then the extra photos as an even pair with captions that line up. */
+.about-story { display: grid; gap: clamp(2.5rem, 6vw, 4.5rem); }
+.about-story__row { display: grid; gap: 1.25rem; align-items: center; }
+.about-story__photo figure, .about-story__extra figure { margin: 0; }
+.about-story__photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 25%; border-radius: var(--radius); }
+.about-story figcaption, .about-more figcaption { margin-top: 0.5rem; font-size: 0.95rem; color: var(--ink-soft); text-align: left; }
+.about-story__text { font-size: 1.15rem; }
+.about-story__text > :first-child { margin-top: 0; }
+.about-story__extra { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.about-story__extra img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); }
+.about-story .follow-us { margin-top: 0; }
+.about-story__outro { max-width: 36rem; margin-inline: auto; text-align: center; font-size: 1.2rem; }
+.about-story__outro > :last-child { margin-bottom: 0; }
+.about-main { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+.about-more { padding-top: 0; }
+.about-more__grid, .about-story__extra { grid-template-columns: 1fr; gap: 1.5rem; } /* phones: one photo per row */
+.about-more img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+@media (min-width: 40em) {
+  .about-story__row { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: clamp(2rem, 5vw, 4rem); }
+  .about-story__row--flip .about-story__photo { order: 2; }
+  .about-story__row--flip { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .about-story__photo img { aspect-ratio: 1 / 1; }
+  .about-more__grid, .about-story__extra { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 56em) { .about-story, .about-more__grid { max-width: 62rem; margin-inline: auto; } }
+}
+
 /* Brighter header illustration on the pink hero (Children's activities) */
 .page-hero--pink .page-hero__art { filter: saturate(1.4) contrast(1.12) brightness(1.04); }
 
@@ -825,6 +853,7 @@ body.header-solid .site-header::after { transform: translateZ(0); }
 .home-intro__bubble { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; overflow: visible; }
 .home-intro__bubble path { fill: var(--blue-soft); }
 .home-intro__body .prose { font-size: 1.15rem; max-width: 38rem; }
+.home-intro__heading { font-size: clamp(1.3rem, 2.2vw, 1.6rem); line-height: 1.3; max-width: 38rem; margin: 0 0 0.75rem; }
 .home-intro__links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
 @media (min-width: 56em) { .home-intro__inner { grid-template-columns: auto minmax(0, 36rem); justify-content: center; align-items: center; column-gap: 2.5rem; } } /* bubble and blurb side by side, centred as a pair */
 .home-intro + .section { padding-top: 0; } /* two white sections in a row: no double gap */
@@ -858,3 +887,13 @@ body.header-solid .site-header::after { transform: translateZ(0); }
 .comment-form-rating .stars span a:hover ~ a::before,
 .comment-form-rating .stars.selected:not(:hover) a.active ~ a::before { color: var(--blue); }
 .comment-form-rating .stars a:focus-visible { outline: 3px solid var(--pink-dark); outline-offset: 2px; }
+
+/* Postage page: Missy, small, beside the Christmas orders note (multiply blends her white background into the page) */
+.postage-missy { float: right; width: clamp(5.5rem, 18vw, 8rem); height: auto; margin: 0 0 0.75rem 1.25rem; mix-blend-mode: multiply; border-radius: 0; }
+.entry__content:has(.postage-missy)::after { content: ""; display: block; clear: both; }
+
+/* Banner titles on phones: long titles (Postage and delivery) wrap before the "Promoting early emotional intelligence" bubble,
+   and a soft light halo keeps them readable over the artwork */
+@media (max-width: 40em) {
+  .page-hero:not(.page-hero--pink) .page-hero__title { max-width: 62%; line-height: 1.1; text-shadow: 0 0 4px rgb(255 255 255 / 0.95), 0 0 14px rgb(255 255 255 / 0.9), 0 0 28px rgb(255 255 255 / 0.7); }
+}

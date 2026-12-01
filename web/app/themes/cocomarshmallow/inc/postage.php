@@ -36,3 +36,12 @@ function cm_postage_notice(): void
 add_action('woocommerce_single_product_summary', 'cm_postage_notice', 35);
 add_action('woocommerce_before_cart', 'cm_postage_notice');
 add_action('woocommerce_before_checkout_form', 'cm_postage_notice', 5);
+
+/** Postage page: a small picture of Missy beside the Christmas orders note (any heading that mentions Christmas). */
+add_filter('the_content', static function (string $content): string {
+    if (!is_page('postage-and-delivery') || !in_the_loop() || str_contains($content, 'postage-missy')) {
+        return $content;
+    }
+    $img = '<img class="postage-missy" src="' . esc_url(cm_asset('img/missy.jpg')) . '" width="330" height="500" alt="' . esc_attr__('Missy the mouse in her mustard dungaree dress', 'cocomarshmallow') . '" loading="lazy">';
+    return preg_replace('#(<h[2-4][^>]*>[^<]*Christmas[^<]*</h[2-4]>)#i', $img . '$1', $content, 1) ?? $content;
+}, 20);
