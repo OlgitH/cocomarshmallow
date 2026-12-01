@@ -109,3 +109,18 @@ add_action('init', static function () {
         wp_update_post(['ID' => $p->ID, 'post_content' => str_ireplace($old, $new, $p->post_content)]);
     }
 }, 41);
+
+/**
+ * One-off (1 December): the homepage intro bubble now reads "Lovingly written and illustrated by a Bath-based team".
+ * Only replaces the old wording, so a heading the client has already rewritten is left alone.
+ */
+add_action('init', static function () {
+    if (get_option('cm_content_seed_v3')) {
+        return;
+    }
+    update_option('cm_content_seed_v3', 1);
+    $home = (int) get_option('page_on_front');
+    if ($home && trim((string) get_post_meta($home, 'home_kicker', true)) === 'Our books are written and illustrated by a Bath-based writer and illustrator') {
+        update_post_meta($home, 'home_kicker', 'Lovingly written and illustrated by a Bath-based team');
+    }
+}, 40);

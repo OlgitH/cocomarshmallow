@@ -855,6 +855,7 @@ body.header-solid .site-header::after { transform: translateZ(0); }
 .home-intro__body .prose { font-size: 1.15rem; max-width: 38rem; }
 .home-intro__heading { font-size: clamp(1.3rem, 2.2vw, 1.6rem); line-height: 1.3; max-width: 38rem; margin: 0 0 0.75rem; }
 .home-intro__links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+@media (max-width: 55.99em) { .home-intro__title { max-width: none; } } /* phones: the bubble spans the full width of the page */
 @media (min-width: 56em) { .home-intro__inner { grid-template-columns: auto minmax(0, 36rem); justify-content: center; align-items: center; column-gap: 2.5rem; } } /* bubble and blurb side by side, centred as a pair */
 .home-intro + .section { padding-top: 0; } /* two white sections in a row: no double gap */
 /* "Latest book" / "Coming soon" label: the white pill the tag line used to have */
@@ -864,6 +865,22 @@ body.header-solid .site-header::after { transform: translateZ(0); }
   font-size: 0.95rem; font-style: normal; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
 }
 @media (max-width: 55.99em) { .hero--carousel .hero__label { font-size: 0.78rem; margin-bottom: 0.6rem; } }
+/* The label sits outside the text block so phones can show it above the cover:
+   phones stack label, cover, then title and links; wider screens keep it at the top of the text column, the pair centred beside the cover */
+.hero--carousel .hero__inner { grid-template-areas: "label" "media" "text"; }
+.hero--carousel .hero__label { grid-area: label; justify-self: start; }
+.hero--carousel .hero__media { grid-area: media; }
+.hero--carousel .hero__text { grid-area: text; }
+@media (max-width: 55.99em) {
+  /* 2.4rem tall and pulled down over the cover's top-left corner, then nudged up so it overlaps by about 0.6rem. The negative margin
+     collapses the label's grid row to nothing, so the cover sits where it would without a label and the next arrow's position holds */
+  .hero--carousel .hero__label { z-index: 1; top: -0.5rem; margin: 0 0 -2.5rem 0.75rem; font-size: 0.95rem; line-height: 1.4rem; padding: 0.5rem 1.4rem; }
+  .hero--carousel .carousel__btn--next { top: calc(5rem + 1.25rem + 100vw - 2 * var(--gutter) + 1.25rem); }
+}
+@media (min-width: 56em) {
+  .hero--carousel .hero__inner { grid-template-areas: ". media" "label media" "text media" ". media"; grid-template-rows: 1fr auto auto 1fr; row-gap: 0; }
+  .hero--carousel .hero__label { align-self: end; }
+}
 /* ...drawn as a hand-drawn uneven bubble instead of a smooth pill */
 .hero--carousel .hero__label { position: relative; background: none; border-radius: 0; padding: 0.45rem 1.25rem; }
 .hand-bubble { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; overflow: visible; }

@@ -22,17 +22,22 @@ $t = static fn (string $key, string $default) => trim((string) cm_field($key)) !
     <section class="hero<?php echo ($show_banner ? '' : ' hero--top') . ' hero--carousel' . ($books ? $slide_sw($books[0]) : cm_swatch_class($page_sw)); ?>" aria-label="<?php esc_attr_e('Our books', 'cocomarshmallow'); ?>">
         <div class="carousel" data-carousel role="group" aria-roledescription="carousel" aria-label="<?php esc_attr_e('Our books', 'cocomarshmallow'); ?>">
             <ul class="carousel__track" role="list">
-            <?php if ($books) : foreach ($books as $i => $book) :
+            <?php
+            // "Latest book" goes on the book flagged as latest, else the newest one that's on sale (never on a coming-soon book)
+            $on_sale   = array_values(array_filter($books, static fn ($b) => !cm_is_coming_soon($b)));
+            $flagged   = array_values(array_filter($on_sale, static fn ($b) => get_post_meta($b->get_id(), 'is_latest_book', true) === '1'));
+            $latest_id = ($flagged[0] ?? $on_sale[0] ?? null)?->get_id();
+            if ($books) : foreach ($books as $i => $book) :
                 $bid    = $book->get_id();
                 $soon   = cm_is_coming_soon($book);
                 $blurb  = cm_field('book_blurb', $bid) ?: wp_strip_all_tags($book->get_short_description());
                 $img_id = (int) cm_field('carousel_image', $bid) ?: (int) $book->get_image_id();
-                $is_latest = get_post_meta($bid, 'is_latest_book', true) === '1';
+                $is_latest = $bid === $latest_id;
                 ?>
                 <li class="carousel__slide<?php echo esc_attr($slide_sw($book)); ?>" data-swatch="<?php echo esc_attr(trim($slide_sw($book))); ?>" role="group" aria-roledescription="slide" aria-label="<?php echo esc_attr(sprintf(__('%1$d of %2$d', 'cocomarshmallow'), $i + 1, $count)); ?>">
                     <div class="container container--wide hero__inner">
+                        <p class="hero__label"><?php echo cm_hand_bubble(); ?><span><?php echo esc_html($soon ? __('New book coming soon', 'cocomarshmallow') : ($is_latest ? $t('home_latest_label', 'Latest book') : __('Book', 'cocomarshmallow'))); ?></span></p>
                         <div class="hero__text">
-                            <p class="hero__label"><?php echo cm_hand_bubble(); ?><span><?php echo esc_html($soon ? __('New book coming soon', 'cocomarshmallow') : ($is_latest ? $t('home_latest_label', 'Latest book') : __('Book', 'cocomarshmallow'))); ?></span></p>
                             <h2 class="hero__title"><?php echo esc_html($book->get_name()); ?></h2>
                             <?php if ($blurb) : ?><p class="hero__blurb"><?php echo wp_kses_post(nl2br(esc_html($blurb))); ?></p><?php endif; ?>
                             <p class="hero__actions">
@@ -60,8 +65,8 @@ $t = static fn (string $key, string $default) => trim((string) cm_field($key)) !
             <?php endforeach; else : ?>
                 <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 1">
                     <div class="container container--wide hero__inner">
+                        <p class="hero__label"><?php echo cm_hand_bubble(); ?><span><?php echo esc_html($t('home_latest_label', 'Latest book')); ?></span></p>
                         <div class="hero__text">
-                            <p class="hero__label"><?php echo cm_hand_bubble(); ?><span><?php echo esc_html($t('home_latest_label', 'Latest book')); ?></span></p>
                             <h2 class="hero__title">Happiness</h2>
                             <p class="hero__blurb"><?php esc_html_e('Join Coco Marshmallow on a gentle adventure to discover what happiness feels like, with a fun mindfulness activity inside and free colouring sheets.', 'cocomarshmallow'); ?></p>
                             <p class="hero__actions"><a class="button button--light" href="<?php echo esc_url($shop_url); ?>"><?php esc_html_e('Buy now', 'cocomarshmallow'); ?></a></p>
@@ -91,7 +96,7 @@ $t = static fn (string $key, string $default) => trim((string) cm_field($key)) !
     ?>
     <section class="section section--white home-intro" aria-labelledby="hero-heading">
         <div class="container container--wide home-intro__inner">
-            <h1 id="hero-heading" class="home-intro__title"><svg class="home-intro__bubble" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M30 12C120 3 280 6 368 14C391 17 397 40 396 92C395 150 392 186 362 189C262 197 132 196 36 188C12 186 4 160 4 100C4 44 8 16 30 12Z"/></svg><span><?php echo esc_html($t('home_kicker', 'Our books are written and illustrated by a Bath-based writer and illustrator')); ?></span></h1>
+            <h1 id="hero-heading" class="home-intro__title"><svg class="home-intro__bubble" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M30 12C120 3 280 6 368 14C391 17 397 40 396 92C395 150 392 186 362 189C262 197 132 196 36 188C12 186 4 160 4 100C4 44 8 16 30 12Z"/></svg><span><?php echo esc_html($t('home_kicker', 'Lovingly written and illustrated by a Bath-based team')); ?></span></h1>
             <div class="home-intro__body">
                 <h2 class="home-intro__heading"><?php echo esc_html($t('home_intro_heading', 'Children’s books and resources from Bath, Somerset')); ?></h2>
                 <div class="prose"><?php echo wp_kses_post(wpautop($t('home_intro', $intro_default))); ?></div>
