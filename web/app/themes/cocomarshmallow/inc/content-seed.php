@@ -140,3 +140,40 @@ add_action('init', static function () {
         update_post_meta($home, 'home_kicker', 'Lovingly written and illustrated children’s books and resources from Bath, Somerset');
     }
 }, 40);
+
+/**
+ * One-off (1 December): the Children's activities page header uses the photo of Happiness with the colouring sheets
+ * (the client's "Activities main image"). Reuses the copy already in the media library from the Happiness gallery,
+ * and only uploads it again if that copy has gone. Change it afterwards under Pages → Children's activities.
+ */
+add_action('init', static function () {
+    if (get_option('cm_content_seed_v5')) {
+        return;
+    }
+    update_option('cm_content_seed_v5', 1);
+    $pages = get_posts(['post_type' => 'page', 'meta_key' => '_wp_page_template', 'meta_value' => 'page-childrens-activities.php', 'posts_per_page' => 1, 'post_status' => 'publish']);
+    $page  = $pages ? $pages[0] : get_page_by_path('childrens-activities');
+    if (!$page) {
+        return;
+    }
+    $found = get_posts(['post_type' => 'attachment', 'post_status' => 'inherit', 'title' => 'Happiness with colouring sheets', 'posts_per_page' => 1, 'fields' => 'ids']);
+    $att   = $found ? (int) $found[0] : 0;
+    if (!$att) {
+        $src = get_theme_file_path('assets/img/seed/happiness-with-colouring-sheets.jpg');
+        if (!file_exists($src)) {
+            return;
+        }
+        require_once ABSPATH . 'wp-admin/includes/file.php';
+        require_once ABSPATH . 'wp-admin/includes/media.php';
+        require_once ABSPATH . 'wp-admin/includes/image.php';
+        $tmp = wp_tempnam($src);
+        copy($src, $tmp);
+        $att = media_handle_sideload(['name' => 'happiness-with-colouring-sheets.jpg', 'tmp_name' => $tmp], $page->ID, 'Happiness with colouring sheets');
+        if (is_wp_error($att)) {
+            return;
+        }
+        update_post_meta($att, '_wp_attachment_image_alt', 'The Happiness book on a table with Coco colouring sheets and coloured pencils');
+    }
+    update_post_meta($page->ID, 'act_image', (int) $att);
+    update_post_meta($page->ID, '_act_image', 'field_cm_act_image');
+}, 40);
