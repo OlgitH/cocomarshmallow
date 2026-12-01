@@ -41,6 +41,21 @@ add_action('wp_head', static function () {
     echo '<link rel="apple-touch-icon" href="' . $f('icon-180.png') . '">' . "\n";
 }, 2);
 
+/**
+ * Homepage meta description, built from the intro bubble (the page's h1) so search snippets carry the same message.
+ * Only a fallback: skipped when Rank Math is active, so there is never a second description tag.
+ */
+add_action('wp_head', static function () {
+    if (!is_front_page() || defined('RANK_MATH_VERSION')) {
+        return;
+    }
+    $home   = (int) get_option('page_on_front');
+    $kicker = trim((string) ($home ? get_post_meta($home, 'home_kicker', true) : ''));
+    $kicker = $kicker !== '' ? $kicker : 'Lovingly written and illustrated children’s books and resources from Bath, Somerset';
+    $desc   = rtrim($kicker, '. ') . '. Gentle picture books, mindfulness activities and free colouring sheets.';
+    echo '<meta name="description" content="' . esc_attr($desc) . '">' . "\n";
+}, 3);
+
 /** Add aria-current to the active menu link (in addition to WP classes). */
 add_filter('nav_menu_link_attributes', static function ($atts, $item) {
     if (!empty($item->current) || !empty($item->current_item_ancestor)) {

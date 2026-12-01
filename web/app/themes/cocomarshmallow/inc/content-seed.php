@@ -124,3 +124,19 @@ add_action('init', static function () {
         update_post_meta($home, 'home_kicker', 'Lovingly written and illustrated by a Bath-based team');
     }
 }, 40);
+
+/**
+ * One-off (1 December): the homepage intro bubble now reads "Lovingly written and illustrated children’s books and resources
+ * from Bath, Somerset" (the separate intro heading is gone). Only replaces earlier default wording, so client rewrites stay.
+ */
+add_action('init', static function () {
+    if (get_option('cm_content_seed_v4')) {
+        return;
+    }
+    update_option('cm_content_seed_v4', 1);
+    $home = (int) get_option('page_on_front');
+    $old  = ['', 'Lovingly written and illustrated by a Bath-based team', 'Our books are written and illustrated by a Bath-based writer and illustrator'];
+    if ($home && in_array(trim((string) get_post_meta($home, 'home_kicker', true)), $old, true)) {
+        update_post_meta($home, 'home_kicker', 'Lovingly written and illustrated children’s books and resources from Bath, Somerset');
+    }
+}, 40);
