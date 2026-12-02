@@ -21,3 +21,4 @@ RUN curl -o /usr/local/bin/wp -L https://raw.githubusercontent.com/wp-cli/builds
 WORKDIR /var/www/html
 
 COPY docker/uploads.ini /usr/local/etc/php/conf.d/uploads.ini
+COPY docker/opcache.ini /usr/local/etc/php/conf.d/zz-opcache.ini
