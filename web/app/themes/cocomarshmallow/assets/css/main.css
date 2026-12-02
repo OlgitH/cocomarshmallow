@@ -943,3 +943,12 @@ body.header-solid .site-header::after { left: -2rem; right: -2rem; }
 .woocommerce div.product > * { min-width: 0; }
 .woocommerce div.product div.images { max-width: 100%; overflow: hidden; }
 .woocommerce div.product div.images .flex-control-thumbs { max-width: 100%; }
+
+/* Books list: WooCommerce adds a large bottom margin to each book, doubling the grid gap (very noticeable on phones) */
+.woocommerce ul.products li.product, .woocommerce ul.products[class*="columns-"] li.product { margin: 0 !important; }
+@media (max-width: 47.99em) { .woocommerce ul.products { gap: 1.25rem; } }
+
+/* Book page: room around the Category line */
+.woocommerce div.product .product_meta { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--blue); }
+.woocommerce div.product .product_meta > span { display: block; margin-bottom: 0.5rem; }
+.woocommerce div.product .leave-review { margin-bottom: 0.5rem; }
