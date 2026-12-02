@@ -938,3 +938,8 @@ body.header-solid .site-header :is(.social--header, .nav-toggle) { position: rel
 .woocommerce-product-gallery .flex-control-thumbs img.flex-active, .woocommerce-product-gallery .flex-control-thumbs img:hover { opacity: 1; }
 /* header edge: run slightly past both sides of the screen so no sliver is left at the left edge on phones */
 body.header-solid .site-header::after { left: -2rem; right: -2rem; }
+
+/* Book page: let both columns shrink to their half (the gallery's wide slides must not push the details off the page) */
+.woocommerce div.product > * { min-width: 0; }
+.woocommerce div.product div.images { max-width: 100%; overflow: hidden; }
+.woocommerce div.product div.images .flex-control-thumbs { max-width: 100%; }
