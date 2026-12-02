@@ -971,3 +971,12 @@ body.header-solid .site-header::after { left: -2rem; right: -2rem; }
   .about-story__outro, .about-story, .about-more, .about-side, .prose .about-photos figcaption, .about-more figcaption, .about-side .about-photos figcaption { text-align: left; }
   .about-story__outro { margin-inline: 0; }
 }
+
+/* Art gallery: crop the empty margin around each framed picture, bring the caption close to the picture, and trim the space above the grid */
+.art-card__link { overflow: hidden; border-radius: var(--radius); }
+.art-card__link img { width: 112%; max-width: none; margin: -14% -6% -8%; }
+.art-card__body { padding: 0.15rem 0 0; }
+.art-card__title { margin-bottom: 0.1rem; }
+.art-grid { gap: 1rem 1.75rem; }
+.page-template-page-art-gallery .section { padding-top: 0.5rem; }
+.page-template-page-art-gallery .subnav { padding-bottom: 0; }
