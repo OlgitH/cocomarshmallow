@@ -958,10 +958,12 @@ body.header-solid .site-header::after { left: -2rem; right: -2rem; }
 @media (max-width: 55.99em) {
   /* same top and bottom space on every pink page header (Children's activities, Art gallery, nurseries, contact...) */
   body.header-solid .page-hero--pink { padding-top: 4rem; padding-bottom: calc(var(--banner-curve) + 1.5rem); }
-  body.page-template-page-childrens-activities .page-hero__split { gap: 1rem; }
-  body.page-template-page-childrens-activities .page-hero--pink .page-hero__title { font-size: 2rem; line-height: 1.1; }
-  body.page-template-page-childrens-activities .page-hero__lead { margin-top: 0.5rem; font-size: 1rem; line-height: 1.4; }
-  body.page-template-page-childrens-activities .page-hero__art { max-height: 17rem; object-fit: cover; }
+  body.header-solid .page-hero--pink .page-hero__split { gap: 1rem; }
+  body.header-solid .page-hero--pink .page-hero__title { font-size: 2rem; line-height: 1.1; }
+  body.header-solid .page-hero--pink .page-hero__lead { margin-top: 0.5rem; font-size: 1rem; line-height: 1.4; }
+  body.header-solid .page-hero--pink .page-hero__art { max-height: 13rem; object-fit: cover; }
+  body.header-solid .page-hero--pink .hero__actions { margin: 0.75rem 0 0; gap: 0.5rem; }
+  body.header-solid .page-hero--pink .hero__actions .button { min-height: 2.5rem; padding: 0.4rem 1rem; font-size: 0.95rem; }
 }
 
 /* About page on phones: all text left aligned (closing paragraph and photo captions were centred) */
