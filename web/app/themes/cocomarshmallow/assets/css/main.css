@@ -956,9 +956,9 @@ body.header-solid .site-header::after { left: -2rem; right: -2rem; }
 
 /* Children's activities on phones: pull the heading, intro and picture up so the picture sits above the fold */
 @media (max-width: 55.99em) {
-  body.header-solid .page-template-page-childrens-activities .page-hero--pink { padding-top: 3.25rem; padding-bottom: calc(var(--banner-curve) + 0.25rem); }
-  .page-template-page-childrens-activities .page-hero__split { gap: 1rem; }
-  .page-template-page-childrens-activities .page-hero--pink .page-hero__title { font-size: 2rem; line-height: 1.1; }
-  .page-template-page-childrens-activities .page-hero__lead { margin-top: 0.5rem; font-size: 1rem; line-height: 1.4; }
-  .page-template-page-childrens-activities .page-hero__art { max-height: 17rem; object-fit: cover; }
+  body.header-solid.page-template-page-childrens-activities .page-hero--pink { padding-top: 4rem; padding-bottom: calc(var(--banner-curve) + 1.5rem); }
+  body.page-template-page-childrens-activities .page-hero__split { gap: 1rem; }
+  body.page-template-page-childrens-activities .page-hero--pink .page-hero__title { font-size: 2rem; line-height: 1.1; }
+  body.page-template-page-childrens-activities .page-hero__lead { margin-top: 0.5rem; font-size: 1rem; line-height: 1.4; }
+  body.page-template-page-childrens-activities .page-hero__art { max-height: 17rem; object-fit: cover; }
 }
