@@ -178,6 +178,20 @@
       var t = list[(i + step + list.length) % list.length].querySelector('img');
       if (t) t.click();
     }
+    // Thumbnails: tap/click or Enter/Space moves the slider to that picture (drives the slider directly, so it also works on touch).
+    var fs = window.jQuery && window.jQuery(gallery).data('flexslider');
+    thumbs.querySelectorAll('li').forEach(function (li, n) {
+      var img = li.querySelector('img');
+      if (!img) return;
+      img.setAttribute('tabindex', '0'); img.setAttribute('role', 'button'); img.setAttribute('aria-label', 'Show picture ' + (n + 1));
+      var pick = function (e) {
+        if (!fs || !fs.flexAnimate) return;
+        e.preventDefault(); e.stopImmediatePropagation();
+        fs.flexAnimate(n, true);
+      };
+      img.addEventListener('click', pick, true);
+      img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') pick(e); });
+    });
     [['left', -1, 'Previous picture'], ['right', 1, 'Next picture']].forEach(function (b) {
       var btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'gallery-btn gallery-btn--' + (b[0] === 'left' ? 'prev' : 'next');
