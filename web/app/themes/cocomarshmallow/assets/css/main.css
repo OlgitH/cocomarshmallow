@@ -952,3 +952,4 @@ body.header-solid .site-header::after { left: -2rem; right: -2rem; }
 .woocommerce div.product .product_meta { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--blue); }
 .woocommerce div.product .product_meta > span { display: block; margin-bottom: 0.5rem; }
 .woocommerce div.product .leave-review { margin-bottom: 0.5rem; }
+@media (max-width: 47.99em) { .woocommerce ul.products { gap: 1rem; } .woocommerce-page .shop-wrap { padding-bottom: 0; } }
