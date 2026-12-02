@@ -963,3 +963,9 @@ body.header-solid .site-header::after { left: -2rem; right: -2rem; }
   body.page-template-page-childrens-activities .page-hero__lead { margin-top: 0.5rem; font-size: 1rem; line-height: 1.4; }
   body.page-template-page-childrens-activities .page-hero__art { max-height: 17rem; object-fit: cover; }
 }
+
+/* About page on phones: all text left aligned (closing paragraph and photo captions were centred) */
+@media (max-width: 55.99em) {
+  .about-story__outro, .about-story, .about-more, .about-side, .prose .about-photos figcaption, .about-more figcaption, .about-side .about-photos figcaption { text-align: left; }
+  .about-story__outro { margin-inline: 0; }
+}
