@@ -156,3 +156,41 @@
     show(0);
   });
 })();
+
+/* Book page gallery: WooCommerce's slider (FlexSlider) builds the thumbnail list after load. Add the same hand-drawn
+   previous/next arrows as the homepage carousel; they just click the neighbouring thumbnail. */
+(function () {
+  var arrow = function (dir) {
+    var d = dir === 'left'
+      ? 'M20.5 4.5C17.8 9.2 13.4 14.6 7.2 20.4C12.9 25.1 17.1 30.3 20.9 35.6'
+      : 'M7.5 4.5C10.2 9.2 14.6 14.6 20.8 20.4C15.1 25.1 10.9 30.3 7.1 35.6';
+    return '<svg class="hand-arrow" viewBox="0 0 28 40" width="28" height="40" aria-hidden="true" focusable="false"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  };
+  function setup(gallery) {
+    var thumbs = gallery.querySelector('.flex-control-thumbs');
+    var viewport = gallery.querySelector('.flex-viewport');
+    if (!thumbs || !viewport || gallery.querySelector('.gallery-btn')) return;
+    var items = thumbs.querySelectorAll('li');
+    if (items.length < 2) return;
+    function go(step) {
+      var list = Array.prototype.slice.call(thumbs.querySelectorAll('li'));
+      var i = list.findIndex(function (li) { return li.querySelector('img.flex-active'); });
+      var t = list[(i + step + list.length) % list.length].querySelector('img');
+      if (t) t.click();
+    }
+    [['left', -1, 'Previous picture'], ['right', 1, 'Next picture']].forEach(function (b) {
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'gallery-btn gallery-btn--' + (b[0] === 'left' ? 'prev' : 'next');
+      btn.setAttribute('aria-label', b[2]); btn.innerHTML = arrow(b[0]);
+      btn.addEventListener('click', function () { go(b[1]); });
+      viewport.appendChild(btn);
+    });
+  }
+  function init() {
+    document.querySelectorAll('.woocommerce-product-gallery').forEach(function (g) {
+      setup(g);
+      if (!g.querySelector('.gallery-btn')) new MutationObserver(function (_, o) { setup(g); if (g.querySelector('.gallery-btn')) o.disconnect(); }).observe(g, { childList: true, subtree: true });
+    });
+  }
+  init();
+})();
