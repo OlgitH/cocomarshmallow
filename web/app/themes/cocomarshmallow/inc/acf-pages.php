@@ -206,3 +206,39 @@ function cm_render_sections($post_id = null): bool
     }
     return true;
 }
+
+/**
+ * Whether everything a page shows comes from ACF fields, so its content editor would change nothing.
+ * Mirrors the templates' fallbacks: while a page still displays its editor content, the editor stays.
+ */
+function cm_page_ignores_editor(int $post_id): bool
+{
+    if (!function_exists('get_field') || get_post_type($post_id) !== 'page') {
+        return false;
+    }
+    if ($post_id === (int) get_option('page_on_front')) {
+        return true;
+    }
+    $filled = static fn (string $field): bool => !empty(get_field($field, $post_id));
+    $intros = ['page-art-gallery.php' => 'gallery_intro', 'page-childrens-activities.php' => 'act_intro', 'page-contact.php' => 'contact_intro'];
+    $template = (string) get_page_template_slug($post_id);
+    if (isset($intros[$template])) {
+        return $filled($intros[$template]);
+    }
+    if (get_post_field('post_name', $post_id) === 'about') {
+        return $filled('about_intro');
+    }
+    return $filled('page_sections'); // sections replace the editor content (page.php and the nurseries template)
+}
+
+/**
+ * Hide the content editor on those pages. Without "editor" support WordPress shows the plain edit screen
+ * (title, fields, publish box) and leaves the stored content untouched on save.
+ * ACF's own "hide on screen" setting has no effect in the block editor.
+ */
+add_action('load-post.php', static function () {
+    $post_id = (int) ($_GET['post'] ?? $_POST['post_ID'] ?? 0);
+    if ($post_id && cm_page_ignores_editor($post_id)) {
+        remove_post_type_support('page', 'editor');
+    }
+});

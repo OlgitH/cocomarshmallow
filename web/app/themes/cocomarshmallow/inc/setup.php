@@ -24,6 +24,18 @@ add_action('wp_enqueue_scripts', static function () {
     wp_enqueue_script('cm-main', get_theme_file_uri('assets/js/main.js'), [], filemtime(get_theme_file_path('assets/js/main.js')), ['strategy' => 'defer', 'in_footer' => true]);
 });
 
+/** Banner artwork uploaded in Site settings > Appearance overrides the theme's own (set in main.css). */
+add_action('wp_enqueue_scripts', static function () {
+    // Same breakpoint as main.css; each query is scoped so replacing one image leaves the other alone.
+    foreach (['banner_image_desktop' => 'not all and (max-width: 40em)', 'banner_image_mobile' => '(max-width: 40em)'] as $field => $query) {
+        $id  = (int) cm_field($field, 'option');
+        $url = $id ? wp_get_attachment_image_url($id, 'full') : '';
+        if ($url) {
+            wp_add_inline_style('cm-main', sprintf('@media %s { .page-hero { --banner-img: url("%s"); } }', $query, esc_url_raw($url)));
+        }
+    }
+}, 11);
+
 // Preload the body font to avoid a flash of fallback text.
 add_action('wp_head', static function () {
     printf('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url(cm_asset('fonts/caslon-400.woff2')));
