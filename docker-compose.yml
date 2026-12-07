@@ -15,7 +15,9 @@ services:
     restart: unless-stopped
     env_file: .env
     volumes:
-      - .:/var/www/html
+      - ./web:/var/www/html/web
+      - ./scripts:/var/www/html/scripts:ro
+      - ./wp-cli.yml:/var/www/html/wp-cli.yml:ro
     depends_on:
       - db
 
@@ -27,7 +29,7 @@ services:
       - "443:443"
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile
-      - .:/var/www/html
+      - ./web:/var/www/html/web:ro
       - caddy_data:/data
       - caddy_config:/config
     depends_on:

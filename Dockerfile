@@ -22,3 +22,7 @@ WORKDIR /var/www/html
 
 COPY docker/uploads.ini /usr/local/etc/php/conf.d/uploads.ini
 COPY docker/opcache.ini /usr/local/etc/php/conf.d/zz-opcache.ini
+
+# PHP runs as the same user id as the server's "deploy" user, so WordPress can update
+# its own files from wp-admin and git deploys can still write the theme.
+RUN groupmod -o -g 1000 www-data && usermod -o -u 1000 www-data

@@ -1,37 +1,21 @@
-# Application
-web/app/plugins/*
-!web/app/plugins/.gitkeep
-# Ignore Composer-installed mu-plugin directories; single-file mu-plugins are tracked intentionally
-web/app/mu-plugins/*/
-web/app/themes/twentytwentyfive/
-web/app/upgrade
-web/app/uploads/*
-!web/app/uploads/.gitkeep
-web/app/cache/*
+# WordPress core, plugins and uploads live on the server and are updated from wp-admin,
+# so only our own code in web/ is tracked.
+/web/*
+!/web/wp-config.php
+!/web/wp-content/
+/web/wp-content/*
+!/web/wp-content/themes/
+/web/wp-content/themes/*
+!/web/wp-content/themes/cocomarshmallow/
+!/web/wp-content/mu-plugins/
+/web/wp-content/mu-plugins/*
+!/web/wp-content/mu-plugins/cm-integrations.php
 
-# WordPress
-web/wp
-web/.htaccess
-
-# Logs
 *.log
-
-# Dotenv
 .env
 .env.*
 !.env.example
-
-# Composer
-/vendor
 auth.json
 
-# PHPUnit/Pest
-phpunit.xml
-.phpunit.result.cache
-.phpunit.cache
-
-# WP-CLI
-wp-cli.local.yml
-.envrc
 # Docker (local-only override; deploy.yml must only ever see docker-compose.yml)
 docker-compose.override.yml

@@ -18,6 +18,17 @@ cocomarshmallow.co.uk {
     @media path *.jpg *.jpeg *.png *.webp *.avif *.gif *.svg *.ico *.pdf
     header @media Cache-Control "public, max-age=2592000"
 
+    # Addresses from before the move to a standard WordPress layout.
+    redir /wp /
+    @oldcore path_regexp oldcore ^/wp/(.*)$
+    redir @oldcore /{re.oldcore.1}?{query} 308
+    @oldcontent path_regexp oldcontent ^/app/(.*)$
+    redir @oldcontent /wp-content/{re.oldcontent.1} 301
+
+    # Never run PHP that has been uploaded.
+    @uploadedphp path_regexp ^/wp-content/uploads/.*\.php
+    respond @uploadedphp 403
+
     php_fastcgi wordpress:9000
     file_server
 }
