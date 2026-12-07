@@ -416,7 +416,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px
 .prose details { border: 2px solid var(--blue); border-radius: 0.8rem; padding: 0.75rem 1.1rem; margin-bottom: 0.75rem; }
 .prose summary { cursor: pointer; font-weight: 700; }
 .prose details[open] summary { margin-bottom: 0.5rem; }
-.cta-band { background: var(--blue); padding-block: clamp(2.5rem, 6vw, 4rem); position: relative; margin-top: 4.5rem; }
+.cta-band { background: var(--blue); padding-block: clamp(2.5rem, 6vw, 4rem); position: relative; }
 .cta-band::before { content: ""; position: absolute; bottom: 100%; left: 0; right: 0; height: 2.5rem; background: inherit; clip-path: var(--arc-up); }
 .cta-band__inner { display: grid; gap: 2rem; align-items: center; }
 .cta-band__media img { display: block; width: min(100%, 16rem); margin-inline: auto; border-radius: var(--radius); box-shadow: var(--shadow); }
@@ -424,7 +424,9 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px
 @media (min-width: 48em) { .cta-band__inner { grid-template-columns: 16rem 1fr; } }
 
 /* ---- Reviews ------------------------------------------------------------- */
-.section--reviews { background: var(--blue-soft); position: relative; margin-block: 4.5rem; }
+/* Curved edges have no margin: each curve overlaps the padding of the section next to it, so that section's colour
+   fills in behind the curve and there is no strip of page background between them. */
+.section--reviews { background: var(--blue-soft); position: relative; z-index: 1; }
 .section--reviews::before, .section--reviews::after { content: ""; position: absolute; left: 0; right: 0; height: 2.5rem; background: inherit; }
 .section--reviews::before { bottom: 100%; clip-path: var(--arc-up); }
 .section--reviews::after { top: 100%; clip-path: var(--arc-down); }
@@ -779,7 +781,6 @@ html, body { overflow-x: clip; }
 /* Footer: a mid blue, so the reviews section's curved bottom edge flows straight into it (no white gap) */
 .site-footer { background: var(--blue-mid); }
 /* Any page ending in a coloured band (reviews, nursery call-to-action) flows straight into the footer along a curve */
-main > :is(.section--reviews, .cta-band):last-child { margin-bottom: 0; }
 main > .cta-band:last-child::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 2.5rem; background: inherit; clip-path: var(--arc-down); }
 main:has(> :is(.section--reviews, .cta-band):last-child) + .site-footer { margin-top: 0; padding-top: 2.5rem; }
 
@@ -858,6 +859,14 @@ body.header-solid .site-header::after { transform: translateZ(0); }
 @media (min-width: 56em) { .home-intro__inner { grid-template-columns: auto minmax(0, 36rem); justify-content: center; align-items: center; column-gap: 2.5rem; } } /* bubble and blurb side by side, centred as a pair */
 @media (min-width: 56em) { .home-intro__title { max-width: 26ch; } } /* wider bubble on larger screens so the longer tag line sits in fewer lines */
 @media (min-width: 75em) { .home-intro__title { max-width: 30ch; } }
+/* Room for the overlapping curve, so it never touches the content next to it */
+.section:has(+ :is(.section--reviews, .cta-band)) { padding-bottom: calc(clamp(2.5rem, 6vw, 4.5rem) + 2.5rem); }
+.section--reviews + .section { padding-top: calc(clamp(2.5rem, 6vw, 4.5rem) + 2.5rem); }
+/* Two coloured bands in a row share one curve */
+.section--reviews + .cta-band::before { display: none; }
+.section--reviews + .cta-band { padding-top: calc(clamp(2.5rem, 6vw, 4rem) + 2.5rem); }
+/* The section under the home slider starts behind its curve */
+.hero--carousel + .section { margin-top: calc(var(--hero-curve) * -1); padding-top: calc(var(--hero-curve) + clamp(2.5rem, 6vw, 4.5rem)); }
 .home-intro + .section { padding-top: 0; } /* two white sections in a row: no double gap */
 /* "Latest book" / "Coming soon" label: the white pill the tag line used to have */
 .hero--carousel .hero__label {
